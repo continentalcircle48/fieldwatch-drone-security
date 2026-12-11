@@ -1,0 +1,34 @@
+{
+    "source_sha256": "b979de974deaff11aa4b76e10df0e00db763b92099aa4f1be836730cd4bf1b89",
+    "classes": [
+        "truck"
+    ],
+    "annotation_status": "AI-reviewed full-frame previews found no obvious trucks in these five frames; independent human review and class verification are required. This is a tiny negative-only diagnostic set, not representative ground truth.",
+    "frames": [
+        {
+            "frame_number": 0,
+            "reviewed": true,
+            "objects": []
+        },
+        {
+            "frame_number": 120,
+            "reviewed": true,
+            "objects": []
+        },
+        {
+            "frame_number": 240,
+            "reviewed": true,
+            "objects": []
+        },
+        {
+            "frame_number": 360,
+            "reviewed": true,
+            "objects": []
+        },
+        {
+            "frame_number": 516,
+            "reviewed": true,
+            "objects": []
+        }
+    ]
+}

@@ -1,0 +1,25 @@
+# Allow-list: ship only the app and the curated demo runs, not datasets, models or every experiment.
+*
+!backend/
+!frontend/package.json
+!frontend/package-lock.json
+!frontend/index.html
+!frontend/vite.config.js
+!frontend/src/
+!requirements-server.txt
+!data/inputs/scenarios/
+!data/outputs/featured_runs.json
+!data/outputs/runs/*_text/analysis.db
+!data/outputs/runs/*_text/report.json
+!data/inputs/videos/47902-452168399_medium.mp4
+!data/inputs/videos/168811-839864556.mp4
+!data/inputs/videos/VisDrone-uav*_v-30fps.mp4
+!data/outputs/runs/47902-452168399-medium_yolo11m_1280_c025/analysis.db
+!data/outputs/runs/47902-452168399-medium_yolo11m_1280_c025/report.json
+!data/outputs/runs/47902-452168399-medium_yolo11m_1280_c025/annotated-h264.mp4
+!data/outputs/runs/168811-839864556_yolo11m_1280_c025/analysis.db
+!data/outputs/runs/168811-839864556_yolo11m_1280_c025/report.json
+!data/outputs/runs/168811-839864556_yolo11m_1280_c025/annotated-h264.mp4
+!data/outputs/runs/VisDrone-*_verified/analysis.db
+!data/outputs/runs/VisDrone-*_verified/report.json
+**/__pycache__

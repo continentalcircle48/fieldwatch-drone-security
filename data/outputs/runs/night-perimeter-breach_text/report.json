@@ -1,0 +1,333 @@
+{
+  "scenario": {
+    "title": "Night perimeter breach at the warehouse",
+    "purpose": "An after-hours intrusion that escalates from an unknown parked car, to a person lingering at and climbing the back fence, to entry into the restricted warehouse. Checks activity recognition, escalation across zones, and evidence linking.",
+    "expect_alerts": [
+      {
+        "type": "after_hours_vehicle",
+        "zone": "service road"
+      },
+      {
+        "type": "possible_loitering",
+        "zone": "back fence"
+      },
+      {
+        "type": "restricted_zone_entry",
+        "zone": "warehouse"
+      }
+    ],
+    "source": "night-perimeter-breach.txt",
+    "rules": {
+      "night_start_hour": 22,
+      "night_end_hour": 6,
+      "loiter_seconds": 120,
+      "max_observation_gap_seconds": 150,
+      "low_battery_percent": 20,
+      "restricted_zones": [
+        "warehouse",
+        "server room",
+        "pool"
+      ],
+      "after_hours_vehicles": true,
+      "repeat_visit_threshold": 3
+    }
+  },
+  "note": "Simulated text frames and telemetry.",
+  "analysis": {
+    "run_id": "night-perimeter-breach_text",
+    "kind": "text",
+    "title": "Night perimeter breach at the warehouse",
+    "purpose": "An after-hours intrusion that escalates from an unknown parked car, to a person lingering at and climbing the back fence, to entry into the restricted warehouse. Checks activity recognition, escalation across zones, and evidence linking.",
+    "scenario_start": "2026-01-03T22:05:00+05:30",
+    "summary": "Across 19 minutes of simulated text patrol, the agent recorded Grey hatchback, Person in black jacket and raised 3 alerts (possible loitering at back fence; restricted zone entry at warehouse; after hours vehicle at service road).",
+    "coverage": {
+      "indexed_frames": 11,
+      "analyzed_frames": 11,
+      "frames_with_objects": 7,
+      "duration_ms": 1140000,
+      "start": "22:05",
+      "end": "22:24"
+    },
+    "telemetry": {
+      "source": "simulated text",
+      "samples": 11,
+      "battery_start": 100.0,
+      "battery_min": 83.0,
+      "battery_end": 83.0,
+      "altitude_max": 35.0,
+      "route": [
+        "dock",
+        "main gate",
+        "service road",
+        "back fence",
+        "warehouse",
+        "service road",
+        "dock"
+      ]
+    },
+    "rules": [
+      {
+        "type": "possible_loitering",
+        "severity": "high",
+        "condition": "Person observed in one zone for at least 120 s during 22:00-06:00, with no sighting gap above 150 s.",
+        "recommendation": "Review the linked frames, dispatch a guard or issue a two-way audio warning, and keep the drone on station."
+      },
+      {
+        "type": "low_battery",
+        "severity": "high",
+        "condition": "Simulated battery at or below 20%.",
+        "recommendation": "Return the drone to its dock and hand coverage to fixed cameras until it is recharged."
+      },
+      {
+        "type": "restricted_zone_entry",
+        "severity": "high",
+        "condition": "Person or vehicle observed in a restricted zone (warehouse, server room, pool) at any time.",
+        "recommendation": "Treat as a possible intrusion: verify the linked frames, notify on-site security per site policy, and keep the drone tracking the person."
+      },
+      {
+        "type": "after_hours_vehicle",
+        "severity": "medium",
+        "condition": "Vehicle observed during 22:00-06:00; raised once per vehicle.",
+        "recommendation": "Check the vehicle against expected staff or deliveries, capture a plate-readable frame if possible, and watch for repeat passes."
+      },
+      {
+        "type": "repeated_after_hours_visits",
+        "severity": "high",
+        "condition": "Vehicle counted on 3 or more separate visits during 22:00-06:00.",
+        "recommendation": "Possible reconnaissance: escalate to security, review every linked sighting, and increase patrol frequency at this entrance."
+      }
+    ],
+    "entity_total": 2,
+    "entities": [
+      {
+        "entity_id": 1,
+        "label": "Grey hatchback",
+        "object_type": "car",
+        "observations": 2,
+        "visits": 1,
+        "first_seen_ms": 360000,
+        "last_seen_ms": 840000,
+        "first_seen": "22:11",
+        "last_seen": "22:19",
+        "zones": [
+          "service road"
+        ],
+        "activities": [
+          "parked",
+          "leaving"
+        ]
+      },
+      {
+        "entity_id": 2,
+        "label": "Person in black jacket",
+        "object_type": "person",
+        "observations": 6,
+        "visits": 1,
+        "first_seen_ms": 480000,
+        "last_seen_ms": 840000,
+        "first_seen": "22:13",
+        "last_seen": "22:19",
+        "zones": [
+          "back fence",
+          "warehouse",
+          "service road"
+        ],
+        "activities": [
+          "climbing",
+          "carrying box"
+        ]
+      }
+    ],
+    "zones": [
+      {
+        "zone": "service road",
+        "observations": 3,
+        "entities": 2,
+        "alerts": 1
+      },
+      {
+        "zone": "back fence",
+        "observations": 3,
+        "entities": 1,
+        "alerts": 1
+      },
+      {
+        "zone": "warehouse",
+        "observations": 2,
+        "entities": 1,
+        "alerts": 1
+      }
+    ],
+    "events_by_type": {
+      "first_sighting": 2,
+      "activity": 2,
+      "zone_entry": 2,
+      "seen_again": 1
+    },
+    "logs": [
+      {
+        "event_type": "first_sighting",
+        "message": "Grey hatchback spotted at service road, 22:11.",
+        "zone": "service road",
+        "entity_id": 1,
+        "frame_number": 3,
+        "timestamp_ms": 360000,
+        "time": "22:11"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person in black jacket spotted at back fence, 22:13.",
+        "zone": "back fence",
+        "entity_id": 2,
+        "frame_number": 4,
+        "timestamp_ms": 480000,
+        "time": "22:13"
+      },
+      {
+        "event_type": "activity",
+        "message": "Person in black jacket climbing at back fence, 22:15.",
+        "zone": "back fence",
+        "entity_id": 2,
+        "frame_number": 6,
+        "timestamp_ms": 600000,
+        "time": "22:15"
+      },
+      {
+        "event_type": "zone_entry",
+        "message": "Person in black jacket moved to warehouse, 22:16.",
+        "zone": "warehouse",
+        "entity_id": 2,
+        "frame_number": 7,
+        "timestamp_ms": 660000,
+        "time": "22:16"
+      },
+      {
+        "event_type": "activity",
+        "message": "Person in black jacket carrying box at warehouse, 22:17.",
+        "zone": "warehouse",
+        "entity_id": 2,
+        "frame_number": 8,
+        "timestamp_ms": 720000,
+        "time": "22:17"
+      },
+      {
+        "event_type": "seen_again",
+        "message": "Grey hatchback seen again at service road after 8 min unobserved (leaving), 22:19.",
+        "zone": "service road",
+        "entity_id": 1,
+        "frame_number": 9,
+        "timestamp_ms": 840000,
+        "time": "22:19"
+      },
+      {
+        "event_type": "zone_entry",
+        "message": "Person in black jacket moved to service road, 22:19.",
+        "zone": "service road",
+        "entity_id": 2,
+        "frame_number": 9,
+        "timestamp_ms": 840000,
+        "time": "22:19"
+      }
+    ],
+    "log_total": 7,
+    "alerts": [
+      {
+        "type": "after_hours_vehicle",
+        "severity": "medium",
+        "zone": "service road",
+        "entity_id": 1,
+        "message": "Grey hatchback at service road during restricted hours, 22:11.",
+        "frame_number": 3,
+        "timestamp_ms": 360000,
+        "time": "22:11",
+        "battery_percent": 95.0,
+        "recommendation": "Check the vehicle against expected staff or deliveries, capture a plate-readable frame if possible, and watch for repeat passes.",
+        "evidence": [
+          {
+            "frame_number": 3,
+            "timestamp_ms": 360000,
+            "time": "22:11"
+          }
+        ]
+      },
+      {
+        "type": "possible_loitering",
+        "severity": "high",
+        "zone": "back fence",
+        "entity_id": 2,
+        "message": "Person in black jacket loitering near back fence, 22:15: observed for 120 s during restricted hours; continuity between sparse frames is not confirmed.",
+        "frame_number": 6,
+        "timestamp_ms": 600000,
+        "time": "22:15",
+        "battery_percent": 91.0,
+        "recommendation": "Review the linked frames, dispatch a guard or issue a two-way audio warning, and keep the drone on station.",
+        "evidence": [
+          {
+            "frame_number": 4,
+            "timestamp_ms": 480000,
+            "time": "22:13"
+          },
+          {
+            "frame_number": 5,
+            "timestamp_ms": 540000,
+            "time": "22:14"
+          },
+          {
+            "frame_number": 6,
+            "timestamp_ms": 600000,
+            "time": "22:15"
+          }
+        ]
+      },
+      {
+        "type": "restricted_zone_entry",
+        "severity": "high",
+        "zone": "warehouse",
+        "entity_id": 2,
+        "message": "Person in black jacket entered restricted zone warehouse, 22:16.",
+        "frame_number": 7,
+        "timestamp_ms": 660000,
+        "time": "22:16",
+        "battery_percent": 90.0,
+        "recommendation": "Treat as a possible intrusion: verify the linked frames, notify on-site security per site policy, and keep the drone tracking the person.",
+        "evidence": [
+          {
+            "frame_number": 7,
+            "timestamp_ms": 660000,
+            "time": "22:16"
+          }
+        ]
+      }
+    ],
+    "alerts_by_severity": {
+      "medium": 1,
+      "high": 2
+    },
+    "validation": {
+      "checks": [
+        {
+          "type": "after_hours_vehicle",
+          "zone": "service road",
+          "met": true
+        },
+        {
+          "type": "possible_loitering",
+          "zone": "back fence",
+          "met": true
+        },
+        {
+          "type": "restricted_zone_entry",
+          "zone": "warehouse",
+          "met": true
+        }
+      ],
+      "unexpected": [],
+      "passed": true
+    },
+    "limitations": [
+      "Frames and telemetry are simulated text, not camera or flight-controller data.",
+      "Object labels and activities are parsed from description wording; repeat visits match identical wording, not visual re-identification.",
+      "Frames are minutes apart, so dwell and absence are inferred only where the drone actually observed the zone."
+    ]
+  }
+}

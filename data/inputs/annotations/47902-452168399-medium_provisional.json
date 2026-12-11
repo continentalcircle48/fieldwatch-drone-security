@@ -1,0 +1,54 @@
+{
+    "source_sha256": "88dbb090c540296ab330fd8b7a0476ee2f6959402a4e0ab67afa0d2c976d8ff9",
+    "classes": [
+        "car"
+    ],
+    "annotation_status": "AI-assisted approximate boxes on three frames; independent human review is required before using these as ground truth.",
+    "frames": [
+        {
+            "frame_number": 0,
+            "reviewed": true,
+            "objects": [
+                {
+                    "object_type": "car",
+                    "box": [
+                        810,
+                        414,
+                        996,
+                        763
+                    ]
+                }
+            ]
+        },
+        {
+            "frame_number": 210,
+            "reviewed": true,
+            "objects": [
+                {
+                    "object_type": "car",
+                    "box": [
+                        785,
+                        510,
+                        885,
+                        627
+                    ]
+                }
+            ]
+        },
+        {
+            "frame_number": 426,
+            "reviewed": true,
+            "objects": [
+                {
+                    "object_type": "car",
+                    "box": [
+                        953,
+                        612,
+                        1002,
+                        662
+                    ]
+                }
+            ]
+        }
+    ]
+}

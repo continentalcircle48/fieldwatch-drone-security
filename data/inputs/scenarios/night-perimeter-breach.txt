@@ -1,0 +1,18 @@
+# Simulated docked-drone night patrol. Telemetry and frame descriptions are synthetic text.
+# title: Night perimeter breach at the warehouse
+# purpose: An after-hours intrusion that escalates from an unknown parked car, to a person lingering at and climbing the back fence, to entry into the restricted warehouse. Checks activity recognition, escalation across zones, and evidence linking.
+# expect-alert: after_hours_vehicle @ service road
+# expect-alert: possible_loitering @ back fence
+# expect-alert: restricted_zone_entry @ warehouse
+# start: 2026-01-03T22:05:00+05:30
+Time 22:05, location: dock, battery: 100, altitude: 0 | Frame 1: no activity
+Time 22:08, location: main gate, battery: 97, altitude: 35 | Frame 2: no activity
+Time 22:11, location: service road, battery: 95, altitude: 35 | Frame 3: grey hatchback parked at service road
+Time 22:13, location: back fence, battery: 93, altitude: 35 | Frame 4: person in black jacket near back fence
+Time 22:14, location: back fence, battery: 92, altitude: 35 | Frame 5: person in black jacket near back fence
+Time 22:15, location: back fence, battery: 91, altitude: 35 | Frame 6: person in black jacket climbing back fence
+Time 22:16, location: warehouse, battery: 90, altitude: 30 | Frame 7: person in black jacket inside warehouse
+Time 22:17, location: warehouse, battery: 89, altitude: 30 | Frame 8: person in black jacket carrying box inside warehouse
+Time 22:19, location: service road, battery: 87, altitude: 35 | Frame 9: grey hatchback leaving service road and person in black jacket near service road
+Time 22:21, location: service road, battery: 85, altitude: 35 | Frame 10: no activity
+Time 22:24, location: dock, battery: 83, altitude: 0 | Frame 11: no activity

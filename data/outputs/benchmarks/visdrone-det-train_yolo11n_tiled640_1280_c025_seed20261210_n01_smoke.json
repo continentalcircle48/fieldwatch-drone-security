@@ -1,0 +1,319 @@
+{
+  "dataset": "data\\inputs\\VisDrone2019-DET-train\\VisDrone2019-DET-train",
+  "split": "DET train",
+  "seed": 20261210,
+  "image_count": 1,
+  "image_size": 1280,
+  "matching_iou": 0.5,
+  "ignore_prediction_area_overlap": 0.5,
+  "class_mapping": {
+    "1": "person",
+    "2": "person",
+    "4": "car",
+    "6": "truck",
+    "9": "bus",
+    "10": "motorcycle"
+  },
+  "by_class": {
+    "person": {
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative": 3,
+      "ignored_predictions": 0,
+      "precision": null,
+      "recall": 0.0
+    },
+    "car": {
+      "true_positive": 15,
+      "false_positive": 0,
+      "false_negative": 83,
+      "ignored_predictions": 1,
+      "precision": 1.0,
+      "recall": 0.15306122448979592
+    },
+    "truck": {
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative": 1,
+      "ignored_predictions": 0,
+      "precision": null,
+      "recall": 0.0
+    },
+    "bus": {
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative": 0,
+      "ignored_predictions": 0,
+      "precision": null,
+      "recall": null
+    },
+    "motorcycle": {
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative": 7,
+      "ignored_predictions": 0,
+      "precision": null,
+      "recall": 0.0
+    }
+  },
+  "object_widths_after_resize": {
+    "car": {
+      "count": 98,
+      "median_resized_width_px": 27.428571428571427,
+      "min_resized_width_px": 13.714285714285714,
+      "max_resized_width_px": 42.05714285714286
+    },
+    "person": {
+      "count": 3,
+      "median_resized_width_px": 4.571428571428571,
+      "min_resized_width_px": 4.571428571428571,
+      "max_resized_width_px": 4.571428571428571
+    },
+    "truck": {
+      "count": 1,
+      "median_resized_width_px": 32.91428571428571,
+      "min_resized_width_px": 32.91428571428571,
+      "max_resized_width_px": 32.91428571428571
+    },
+    "motorcycle": {
+      "count": 7,
+      "median_resized_width_px": 10.971428571428572,
+      "min_resized_width_px": 10.057142857142857,
+      "max_resized_width_px": 12.799999999999999
+    }
+  },
+  "wall_seconds_including_decode_and_hashing": 6.45747709996067,
+  "sampled_rss_bytes": 547471360,
+  "images": [
+    {
+      "image": "9999975_00000_d_0000030.jpg",
+      "image_sha256": "35d575a9c2f72472d70a49383f201aa353f461baba610a4accb5bad1589a59e6",
+      "annotation_sha256": "d094b4bd2c17b0768dcf52ee439c36e1be776e5696dbc7998482db4a9c3e630c",
+      "width": 1400,
+      "height": 1050,
+      "inference_seconds": 6.429177699959837,
+      "counts": {
+        "person": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 3,
+          "ignored_predictions": 0
+        },
+        "car": {
+          "true_positive": 15,
+          "false_positive": 0,
+          "false_negative": 83,
+          "ignored_predictions": 1
+        },
+        "truck": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 1,
+          "ignored_predictions": 0
+        },
+        "bus": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 0,
+          "ignored_predictions": 0
+        },
+        "motorcycle": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 7,
+          "ignored_predictions": 0
+        }
+      },
+      "predictions": [
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.7274718880653381,
+          "box": [
+            816.1653442382812,
+            22.22921371459961,
+            839.5824584960938,
+            39.921573638916016
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.6236764192581177,
+          "box": [
+            1028.3175354003906,
+            11.463386535644531,
+            1057.2411193847656,
+            31.095108032226562
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.5479906797409058,
+          "box": [
+            1074.9951171875,
+            310.15496826171875,
+            1107.937744140625,
+            324.30841064453125
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.5080013275146484,
+          "box": [
+            810.0832633972168,
+            277.0823974609375,
+            841.7269439697266,
+            294.129638671875
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.4580053985118866,
+          "box": [
+            1096.635009765625,
+            393.18731689453125,
+            1134.7061767578125,
+            414.88116455078125
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.448354572057724,
+          "box": [
+            1239.5216674804688,
+            50.46464538574219,
+            1261.9655151367188,
+            68.24576568603516
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.4336183965206146,
+          "box": [
+            607.8237762451172,
+            85.14356994628906,
+            634.1943817138672,
+            100.81459045410156
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.4293917715549469,
+          "box": [
+            829.4899291992188,
+            70.11062622070312,
+            851.5018310546875,
+            88.16310119628906
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.39364469051361084,
+          "box": [
+            1229.7058410644531,
+            37.04151916503906,
+            1249.6513977050781,
+            56.26129913330078
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.37869447469711304,
+          "box": [
+            606.8601989746094,
+            62.948970794677734,
+            633.8017578125,
+            86.96701049804688
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.3750794529914856,
+          "box": [
+            768.7076644897461,
+            868.0345764160156,
+            797.2279777526855,
+            911.6357116699219
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.32412591576576233,
+          "box": [
+            1151.3408813476562,
+            535.7818603515625,
+            1190.0575561523438,
+            552.7684326171875
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.30740979313850403,
+          "box": [
+            801.469970703125,
+            231.30224609375,
+            832.4593505859375,
+            246.1099853515625
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.29068976640701294,
+          "box": [
+            1204.7030029296875,
+            904.7020568847656,
+            1233.6256103515625,
+            952.3367919921875
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.2834314703941345,
+          "box": [
+            1191.5297241210938,
+            778.6651000976562,
+            1237.9310913085938,
+            798.4397583007812
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.26684844493865967,
+          "box": [
+            1160.7141723632812,
+            178.2019805908203,
+            1193.0496215820312,
+            193.16188049316406
+          ]
+        }
+      ]
+    }
+  ],
+  "note": "Exploratory raw-detector evaluation on a random DET training subset, not a held-out or official VisDrone score. Person merges categories 1 and 2; categories 3, 5, 7, 8, 11 and ignored/score-zero boxes are unscored. Unmatched predictions overlapping unscored regions by 50% of prediction area are ignored. RSS is sampled between images and can miss peaks. Inference timing includes first-call warmup and excludes model construction. Object width statistics represent hypothetical whole-frame resizing, not per-tile sizes.",
+  "model": "yolo11n.pt",
+  "model_kind": "coco",
+  "inference": "tiled",
+  "model_sha256": "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1",
+  "confidence": 0.25,
+  "tiling": {
+    "tile_size": 640,
+    "overlap": 0.2,
+    "merge": "class-aware NMS, IoU 0.5",
+    "whole_frame_included": false
+  }
+}

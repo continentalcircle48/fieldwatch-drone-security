@@ -1,0 +1,27 @@
+{
+  "video": "data\\inputs\\videos\\47902-452168399_medium.mp4",
+  "sample_ms": 200,
+  "image_size": 1280,
+  "confidence": 0.25,
+  "limit_seconds": 5.0,
+  "results": [
+    {
+      "model": "yolo11n.pt",
+      "decoded_frames": 150,
+      "sampled_frames": 25,
+      "wall_seconds_including_decode": 8.065833000000566,
+      "tracking_call_seconds": 7.194121499895118,
+      "tracking_call_ms_per_sample": 287.7648599958047,
+      "sampled_frames_per_wall_second": 3.0994938774455467,
+      "detections_by_class": {
+        "car": 6
+      },
+      "unique_track_ids_by_class": {
+        "car": 1
+      },
+      "false_positives": null,
+      "ground_truth_object_count": null
+    }
+  ],
+  "note": "Counts are not accuracy or fragmentation estimates; annotate ground truth and review detections separately."
+}

@@ -1,0 +1,62 @@
+{
+  "video": "C:\\Users\\sohams\\OneDrive - DPR Construction\\Desktop\\FlytBase_DroneSecurityAnalyst\\data\\inputs\\videos\\168811-839864556.mp4",
+  "sample_ms": 200,
+  "image_size": 1280,
+  "limit_seconds": 1.0,
+  "results": [
+    {
+      "model": "yolo11n.pt",
+      "decoded_frames": 30,
+      "sampled_frames": 5,
+      "wall_seconds_including_decode": 5.443750000005821,
+      "tracking_call_seconds": 4.709447400033241,
+      "tracking_call_ms_per_sample": 941.8894800066482,
+      "sampled_frames_per_wall_second": 0.9184845005730707,
+      "detections_by_class": {
+        "car": 15,
+        "truck": 2
+      },
+      "unique_track_ids_by_class": {
+        "car": 8,
+        "truck": 1
+      },
+      "false_positives": null,
+      "ground_truth_object_count": null
+    },
+    {
+      "model": "yolov8n.pt",
+      "decoded_frames": 30,
+      "sampled_frames": 5,
+      "wall_seconds_including_decode": 1.2756145999883302,
+      "tracking_call_seconds": 0.4922929000167642,
+      "tracking_call_ms_per_sample": 98.45858000335284,
+      "sampled_frames_per_wall_second": 3.919679188405136,
+      "detections_by_class": {
+        "car": 17
+      },
+      "unique_track_ids_by_class": {
+        "car": 7
+      },
+      "false_positives": null,
+      "ground_truth_object_count": null
+    },
+    {
+      "model": "yolov8m.pt",
+      "decoded_frames": 30,
+      "sampled_frames": 5,
+      "wall_seconds_including_decode": 3.616460699995514,
+      "tracking_call_seconds": 2.7888969999330584,
+      "tracking_call_ms_per_sample": 557.7793999866117,
+      "sampled_frames_per_wall_second": 1.3825672155116195,
+      "detections_by_class": {
+        "car": 43
+      },
+      "unique_track_ids_by_class": {
+        "car": 12
+      },
+      "false_positives": null,
+      "ground_truth_object_count": null
+    }
+  ],
+  "note": "Counts are not accuracy or fragmentation estimates; annotate ground truth and review detections separately."
+}

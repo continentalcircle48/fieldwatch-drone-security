@@ -1,0 +1,25 @@
+# Simulated docked-drone patrol of a demo property. Telemetry and frame descriptions are synthetic text.
+# Format: Time HH:MM[:SS], location: <zone>, battery: <percent>, altitude: <metres> | Frame N: <description>
+# title: Property day: routine traffic and a midnight loiterer
+# purpose: A full patrol day. Checks that a returning truck is remembered as a second visit, daytime staff do not raise alerts, a person lingering at the main gate after midnight raises a loitering alert, and a draining battery raises a safety alert.
+# expect-alert: possible_loitering @ main gate
+# expect-alert: low_battery
+# start: 2026-01-01T11:58:00+05:30
+Time 11:58, location: dock, battery: 100, altitude: 0 | Frame 1: no activity
+Time 11:59, location: driveway, battery: 99, altitude: 30 | Frame 2: no activity
+Time 12:00, location: garage, battery: 98, altitude: 30 | Frame 3: blue Ford F150 parked at garage
+Time 12:01, location: garage, battery: 97, altitude: 30 | Frame 4: blue Ford F150 at garage and person in grey uniform near garage
+Time 12:03, location: main gate, battery: 95, altitude: 30 | Frame 5: white sedan at main gate
+Time 12:05, location: main gate, battery: 93, altitude: 30 | Frame 6: no activity
+Time 12:07, location: dock, battery: 92, altitude: 0 | Frame 7: no activity
+Time 18:30, location: main gate, battery: 100, altitude: 30 | Frame 8: blue Ford F150 entering at main gate
+Time 18:31, location: driveway, battery: 99, altitude: 30 | Frame 9: blue Ford F150 at driveway
+Time 18:33, location: dock, battery: 98, altitude: 0 | Frame 10: no activity
+Time 23:58, location: main gate, battery: 97, altitude: 30 | Frame 11: no activity
+Time 23:59, location: main gate, battery: 96, altitude: 30 | Frame 12: person in dark hoodie near main gate
+Time 00:00, location: main gate, battery: 94, altitude: 30 | Frame 13: person in dark hoodie near main gate
+Time 00:01, location: main gate, battery: 92, altitude: 30 | Frame 14: person in dark hoodie loitering near main gate
+Time 00:02, location: back fence, battery: 90, altitude: 30 | Frame 15: no activity
+Time 00:20, location: back fence, battery: 24, altitude: 30 | Frame 16: no activity
+Time 00:25, location: back fence, battery: 19, altitude: 30 | Frame 17: no activity
+Time 00:30, location: dock, battery: 17, altitude: 0 | Frame 18: no activity

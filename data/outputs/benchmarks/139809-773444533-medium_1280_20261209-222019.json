@@ -1,0 +1,39 @@
+{
+  "video": "data\\inputs\\videos\\139809-773444533_medium.mp4",
+  "sample_ms": 200,
+  "image_size": 1280,
+  "limit_seconds": 5.0,
+  "results": [
+    {
+      "model": "yolo11n.pt",
+      "decoded_frames": 120,
+      "sampled_frames": 24,
+      "wall_seconds_including_decode": 7.575297100003809,
+      "tracking_call_seconds": 7.176344199979212,
+      "tracking_call_ms_per_sample": 299.0143416658005,
+      "sampled_frames_per_wall_second": 3.168192571613849,
+      "detections_by_class": {},
+      "unique_track_ids_by_class": {},
+      "false_positives": null,
+      "ground_truth_object_count": null
+    },
+    {
+      "model": "yolov8n.pt",
+      "decoded_frames": 120,
+      "sampled_frames": 24,
+      "wall_seconds_including_decode": 3.5405445999931544,
+      "tracking_call_seconds": 3.1948840002296492,
+      "tracking_call_ms_per_sample": 133.12016667623539,
+      "sampled_frames_per_wall_second": 6.778618182086,
+      "detections_by_class": {
+        "car": 1
+      },
+      "unique_track_ids_by_class": {
+        "car": 1
+      },
+      "false_positives": null,
+      "ground_truth_object_count": null
+    }
+  ],
+  "note": "Counts are not accuracy or fragmentation estimates; annotate ground truth and review detections separately."
+}

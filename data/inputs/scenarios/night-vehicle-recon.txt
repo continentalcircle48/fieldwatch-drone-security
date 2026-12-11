@@ -1,0 +1,19 @@
+# Simulated docked-drone night patrol. Telemetry and frame descriptions are synthetic text.
+# title: Repeat night vehicle and a battery emergency
+# purpose: The same sedan passes the main gate three times after midnight while the drone battery drains abnormally fast. Checks memory across the night (escalating a single after-hours sighting to a repeated-visit alert) and a safety alert that sends the drone home mid-incident.
+# expect-alert: after_hours_vehicle @ main gate
+# expect-alert: repeated_after_hours_visits @ main gate
+# expect-alert: low_battery
+# start: 2026-01-04T00:50:00+05:30
+Time 00:50, location: dock, battery: 100, altitude: 0 | Frame 1: no activity
+Time 00:52, location: main gate, battery: 96, altitude: 40 | Frame 2: no activity
+Time 00:55, location: main gate, battery: 92, altitude: 40 | Frame 3: dark grey sedan slowing at main gate
+Time 00:56, location: main gate, battery: 90, altitude: 40 | Frame 4: dark grey sedan driving away from main gate
+Time 00:58, location: main gate, battery: 87, altitude: 40 | Frame 5: no activity
+Time 01:05, location: back fence, battery: 78, altitude: 40 | Frame 6: no activity
+Time 01:12, location: main gate, battery: 66, altitude: 40 | Frame 7: dark grey sedan at main gate
+Time 01:14, location: main gate, battery: 61, altitude: 40 | Frame 8: no activity
+Time 01:20, location: service road, battery: 47, altitude: 40 | Frame 9: no activity
+Time 01:31, location: main gate, battery: 24, altitude: 40 | Frame 10: dark grey sedan entering at main gate
+Time 01:33, location: main gate, battery: 19, altitude: 40 | Frame 11: dark grey sedan at main gate and person in grey hoodie near main gate
+Time 01:36, location: dock, battery: 16, altitude: 0 | Frame 12: no activity

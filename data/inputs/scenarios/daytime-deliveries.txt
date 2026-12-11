@@ -1,0 +1,20 @@
+# Simulated docked-drone day patrol. Telemetry and frame descriptions are synthetic text.
+# title: Routine daytime deliveries (negative control)
+# purpose: A busy but normal day: a courier van visits three times, staff and contractors work on site, and a garbage truck collects bins. Checks that repeat visits are remembered and logged without raising a single false alarm.
+# expect-alerts: none
+# start: 2026-01-05T08:55:00+05:30
+Time 08:55, location: dock, battery: 100, altitude: 0 | Frame 1: no activity
+Time 09:00, location: main gate, battery: 97, altitude: 30 | Frame 2: white courier van entering at main gate
+Time 09:02, location: driveway, battery: 95, altitude: 30 | Frame 3: white courier van parked at driveway
+Time 09:03, location: front door, battery: 94, altitude: 30 | Frame 4: courier carrying parcel near front door
+Time 09:06, location: driveway, battery: 92, altitude: 30 | Frame 5: no activity
+Time 09:10, location: dock, battery: 90, altitude: 0 | Frame 6: no activity
+Time 11:40, location: main gate, battery: 100, altitude: 30 | Frame 7: white courier van arriving at main gate
+Time 11:42, location: driveway, battery: 98, altitude: 30 | Frame 8: white courier van at driveway
+Time 12:10, location: garden, battery: 92, altitude: 25 | Frame 9: gardener trimming hedge in garden
+Time 12:12, location: garage, battery: 90, altitude: 30 | Frame 10: blue Ford F150 parked at garage and resident unloading groceries near garage
+Time 12:20, location: dock, battery: 87, altitude: 0 | Frame 11: no activity
+Time 15:00, location: main gate, battery: 100, altitude: 30 | Frame 12: white courier van arriving at main gate and garbage truck collecting bins at main gate
+Time 15:03, location: driveway, battery: 97, altitude: 30 | Frame 13: no activity
+Time 15:06, location: main gate, battery: 95, altitude: 30 | Frame 14: garbage truck leaving main gate
+Time 15:10, location: dock, battery: 92, altitude: 0 | Frame 15: no activity

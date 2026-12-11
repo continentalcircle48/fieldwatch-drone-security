@@ -1,0 +1,47 @@
+{
+  "sequence": "uav0000268_05773_v",
+  "frame_count": 60,
+  "model": "yolov8n-visdrone-mshamrai-28ca510.pt",
+  "model_kind": "visdrone",
+  "image_size": 1280,
+  "confidence": 0.25,
+  "source_report": "data\\outputs\\benchmarks\\visdrone-mot-uav0000268-yolov8n-aerial-1280-c025-n60.json",
+  "model_sha256": "e5f2685462a10a24e05bd6e5db33e11eb46e0113c96b3440db61483d70831a60",
+  "source_report_sha256": "c4f82f9ab2255a212ba668c490cc239c5b4319e1e1ec5663c2116fb09b86dc39",
+  "annotation_sha256": "0ec45408deafc855d4d1e06cddff24c002e7423f27ca28dedd0becedff978ec7",
+  "raw_detection_metrics": {
+    "bus": {
+      "true_positive": 0,
+      "false_positive": 30,
+      "false_negative": 0,
+      "ignored_predictions": 16,
+      "precision": 0.0,
+      "recall": null
+    },
+    "car": {
+      "true_positive": 91,
+      "false_positive": 141,
+      "false_negative": 356,
+      "ignored_predictions": 57,
+      "precision": 0.3922413793103448,
+      "recall": 0.203579418344519
+    },
+    "person": {
+      "true_positive": 2,
+      "false_positive": 9,
+      "false_negative": 58,
+      "ignored_predictions": 1,
+      "precision": 0.18181818181818182,
+      "recall": 0.03333333333333333
+    },
+    "truck": {
+      "true_positive": 0,
+      "false_positive": 5,
+      "false_negative": 0,
+      "ignored_predictions": 8,
+      "precision": 0.0,
+      "recall": null
+    }
+  },
+  "note": "Rescored saved raw detections without rerunning inference, using the diagnostic class/ignore mapping in the source report; not official VisDrone metrics. Independence of this MOT sequence from model training is unverified; deployment licensing requires separate review."
+}

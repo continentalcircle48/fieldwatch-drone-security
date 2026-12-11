@@ -1,0 +1,3056 @@
+{
+  "dataset": "data\\inputs\\VisDrone2019-DET-train\\VisDrone2019-DET-train",
+  "split": "DET train",
+  "seed": 20261210,
+  "image_count": 12,
+  "image_size": 1280,
+  "matching_iou": 0.5,
+  "ignore_prediction_area_overlap": 0.5,
+  "class_mapping": {
+    "1": "person",
+    "2": "person",
+    "4": "car",
+    "6": "truck",
+    "9": "bus",
+    "10": "motorcycle"
+  },
+  "by_class": {
+    "person": {
+      "true_positive": 62,
+      "false_positive": 11,
+      "false_negative": 102,
+      "ignored_predictions": 0,
+      "precision": 0.8493150684931506,
+      "recall": 0.3780487804878049
+    },
+    "car": {
+      "true_positive": 112,
+      "false_positive": 11,
+      "false_negative": 244,
+      "ignored_predictions": 9,
+      "precision": 0.9105691056910569,
+      "recall": 0.3146067415730337
+    },
+    "truck": {
+      "true_positive": 5,
+      "false_positive": 6,
+      "false_negative": 12,
+      "ignored_predictions": 2,
+      "precision": 0.45454545454545453,
+      "recall": 0.29411764705882354
+    },
+    "bus": {
+      "true_positive": 2,
+      "false_positive": 0,
+      "false_negative": 8,
+      "ignored_predictions": 0,
+      "precision": 1.0,
+      "recall": 0.2
+    },
+    "motorcycle": {
+      "true_positive": 2,
+      "false_positive": 1,
+      "false_negative": 26,
+      "ignored_predictions": 0,
+      "precision": 0.6666666666666666,
+      "recall": 0.07142857142857142
+    }
+  },
+  "object_widths_after_resize": {
+    "person": {
+      "count": 164,
+      "median_resized_width_px": 13.714285714285714,
+      "min_resized_width_px": 2.742857142857143,
+      "max_resized_width_px": 50.285714285714285
+    },
+    "car": {
+      "count": 356,
+      "median_resized_width_px": 24.685714285714283,
+      "min_resized_width_px": 4.705882352941177,
+      "max_resized_width_px": 164.7058823529412
+    },
+    "bus": {
+      "count": 10,
+      "median_resized_width_px": 43.549579831932775,
+      "min_resized_width_px": 13.714285714285714,
+      "max_resized_width_px": 84.11428571428571
+    },
+    "motorcycle": {
+      "count": 28,
+      "median_resized_width_px": 12.342857142857142,
+      "min_resized_width_px": 6.3999999999999995,
+      "max_resized_width_px": 110.62857142857142
+    },
+    "truck": {
+      "count": 17,
+      "median_resized_width_px": 47.542857142857144,
+      "min_resized_width_px": 13.714285714285714,
+      "max_resized_width_px": 142.62857142857143
+    }
+  },
+  "wall_seconds_including_decode_and_hashing": 15.405177099979483,
+  "sampled_rss_bytes": 842772480,
+  "images": [
+    {
+      "image": "0000293_02801_d_0000936.jpg",
+      "image_sha256": "1f5ba40c505de4c94fa0316fc423e447b6e9459bcf4b46bc8443cf4d21250a13",
+      "annotation_sha256": "dccb2df6c74d3398c2c2f0ddf6c96aa4a6684b2eed291487fb2f52419301e0f3",
+      "width": 1360,
+      "height": 765,
+      "inference_seconds": 5.240878999989945,
+      "counts": {
+        "person": {
+          "true_positive": 13,
+          "false_positive": 0,
+          "false_negative": 18,
+          "ignored_predictions": 0
+        },
+        "car": {
+          "true_positive": 22,
+          "false_positive": 1,
+          "false_negative": 68,
+          "ignored_predictions": 1
+        },
+        "truck": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 0,
+          "ignored_predictions": 0
+        },
+        "bus": {
+          "true_positive": 2,
+          "false_positive": 0,
+          "false_negative": 1,
+          "ignored_predictions": 0
+        },
+        "motorcycle": {
+          "true_positive": 1,
+          "false_positive": 1,
+          "false_negative": 5,
+          "ignored_predictions": 0
+        }
+      },
+      "predictions": [
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.9442523717880249,
+          "box": [
+            397.7416076660156,
+            610.3564453125,
+            504.4836120605469,
+            762.4441528320312
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.9131806492805481,
+          "box": [
+            186.7253875732422,
+            658.9212036132812,
+            319.0279541015625,
+            764.3499145507812
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.9011270403862,
+          "box": [
+            1005.5725708007812,
+            609.8833618164062,
+            1178.8609619140625,
+            729.4606323242188
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.8996551036834717,
+          "box": [
+            1.2292776107788086,
+            643.2885131835938,
+            174.08706665039062,
+            763.9201049804688
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.8820393681526184,
+          "box": [
+            634.5826416015625,
+            430.7112731933594,
+            696.227783203125,
+            486.6712341308594
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.8733803033828735,
+          "box": [
+            648.362060546875,
+            486.18011474609375,
+            733.2225341796875,
+            564.509033203125
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.8674629330635071,
+          "box": [
+            699.978271484375,
+            400.552978515625,
+            768.3417358398438,
+            451.5586853027344
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.8668308258056641,
+          "box": [
+            694.135986328125,
+            587.4903564453125,
+            798.6625366210938,
+            692.3458251953125
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.8543393015861511,
+          "box": [
+            1271.2847900390625,
+            704.8822021484375,
+            1359.570556640625,
+            764.001220703125
+          ]
+        },
+        {
+          "object_type": "bus",
+          "track_id": null,
+          "confidence": 0.8472165465354919,
+          "box": [
+            636.5344848632812,
+            255.619873046875,
+            714.8218994140625,
+            326.0527648925781
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.8399270176887512,
+          "box": [
+            820.196044921875,
+            383.0811767578125,
+            885.772705078125,
+            425.11749267578125
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.808124303817749,
+          "box": [
+            1132.3077392578125,
+            511.8202819824219,
+            1158.6290283203125,
+            563.46044921875
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.8063796162605286,
+          "box": [
+            617.3969116210938,
+            384.1138000488281,
+            670.1045532226562,
+            443.9284362792969
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.7924616932868958,
+          "box": [
+            755.7171020507812,
+            382.6456604003906,
+            818.8609008789062,
+            427.19647216796875
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.7510992288589478,
+          "box": [
+            1311.5430908203125,
+            498.9109191894531,
+            1351.986083984375,
+            562.8173217773438
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.7380837798118591,
+          "box": [
+            1017.098876953125,
+            425.1075134277344,
+            1033.753662109375,
+            473.26171875
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.72406005859375,
+          "box": [
+            602.9467163085938,
+            369.5549621582031,
+            653.1708374023438,
+            408.791259765625
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.7181218266487122,
+          "box": [
+            1047.6973876953125,
+            518.9664916992188,
+            1073.689697265625,
+            576.0223999023438
+          ]
+        },
+        {
+          "object_type": "bus",
+          "track_id": null,
+          "confidence": 0.7119273543357849,
+          "box": [
+            539.9357299804688,
+            197.68629455566406,
+            581.7429809570312,
+            235.20904541015625
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.6914899349212646,
+          "box": [
+            1279.7047119140625,
+            597.8670043945312,
+            1307.4163818359375,
+            664.7459106445312
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.6766484975814819,
+          "box": [
+            686.0735473632812,
+            372.5697326660156,
+            730.7748413085938,
+            414.08843994140625
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.6535071134567261,
+          "box": [
+            657.45556640625,
+            342.103271484375,
+            705.9420166015625,
+            382.27264404296875
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.652891993522644,
+          "box": [
+            1066.240478515625,
+            445.09307861328125,
+            1088.5565185546875,
+            483.02349853515625
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.6420615315437317,
+          "box": [
+            1319.2908935546875,
+            578.5979614257812,
+            1344.31982421875,
+            642.8750610351562
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.6398380398750305,
+          "box": [
+            592.0850219726562,
+            336.4432373046875,
+            640.0656127929688,
+            378.1524658203125
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.608000636100769,
+          "box": [
+            1034.068359375,
+            436.105224609375,
+            1049.4547119140625,
+            481.7914123535156
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.5982492566108704,
+          "box": [
+            1221.0328369140625,
+            530.7899780273438,
+            1255.5465087890625,
+            584.7389526367188
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.5591732263565063,
+          "box": [
+            579.919921875,
+            318.0250549316406,
+            619.4612426757812,
+            350.7096252441406
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.519159734249115,
+          "box": [
+            1323.50146484375,
+            648.9933471679688,
+            1360.0,
+            695.7984619140625
+          ]
+        },
+        {
+          "object_type": "motorcycle",
+          "track_id": null,
+          "confidence": 0.5127094984054565,
+          "box": [
+            1073.0633544921875,
+            468.2547302246094,
+            1089.6094970703125,
+            494.82501220703125
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.4854167401790619,
+          "box": [
+            688.7669067382812,
+            319.3396911621094,
+            738.6029663085938,
+            358.2933044433594
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.48069220781326294,
+          "box": [
+            567.2075805664062,
+            303.9734191894531,
+            602.4039306640625,
+            333.8634948730469
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.42617419362068176,
+          "box": [
+            1010.5635375976562,
+            358.38922119140625,
+            1028.5103759765625,
+            395.95166015625
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.41434261202812195,
+          "box": [
+            614.0761108398438,
+            305.6329345703125,
+            646.7069702148438,
+            333.78802490234375
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.3934059739112854,
+          "box": [
+            593.9010620117188,
+            286.425537109375,
+            624.9254760742188,
+            313.28411865234375
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.3788069784641266,
+          "box": [
+            1096.7176513671875,
+            416.5162658691406,
+            1114.5352783203125,
+            444.4418640136719
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.3667580783367157,
+          "box": [
+            635.5733032226562,
+            316.91064453125,
+            685.899658203125,
+            355.3560791015625
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.34705880284309387,
+          "box": [
+            1270.9990234375,
+            466.3168640136719,
+            1299.5936279296875,
+            506.3760070800781
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.3387840986251831,
+          "box": [
+            552.5778198242188,
+            285.01898193359375,
+            585.8305053710938,
+            312.6182556152344
+          ]
+        },
+        {
+          "object_type": "motorcycle",
+          "track_id": null,
+          "confidence": 0.33183807134628296,
+          "box": [
+            1087.681884765625,
+            432.9369812011719,
+            1115.630615234375,
+            459.8369445800781
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.3146155774593353,
+          "box": [
+            539.5354614257812,
+            274.5987854003906,
+            571.2039794921875,
+            298.1167297363281
+          ]
+        }
+      ]
+    },
+    {
+      "image": "0000348_02941_d_0000421.jpg",
+      "image_sha256": "dc7787170aef0a9d7fafb1899475c9af44ca7a23fb6ebc5087ace0a5f19f3401",
+      "annotation_sha256": "ef1024d5c3b8cba7fa8d5cc1d4a75b389effb7c336b6adacd7705444245f091e",
+      "width": 1360,
+      "height": 765,
+      "inference_seconds": 0.7971528000198305,
+      "counts": {
+        "person": {
+          "true_positive": 13,
+          "false_positive": 1,
+          "false_negative": 8,
+          "ignored_predictions": 0
+        },
+        "car": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 0,
+          "ignored_predictions": 0
+        },
+        "truck": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 0,
+          "ignored_predictions": 0
+        },
+        "bus": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 0,
+          "ignored_predictions": 0
+        },
+        "motorcycle": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 0,
+          "ignored_predictions": 0
+        }
+      },
+      "predictions": [
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.8079286217689514,
+          "box": [
+            695.3546142578125,
+            541.7389526367188,
+            721.891845703125,
+            602.0964965820312
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.7760504484176636,
+          "box": [
+            608.0052490234375,
+            561.4102172851562,
+            624.6076049804688,
+            599.1048583984375
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.7245736718177795,
+          "box": [
+            822.0309448242188,
+            409.3307800292969,
+            836.294189453125,
+            450.4392395019531
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.7079697251319885,
+          "box": [
+            637.9085693359375,
+            56.99010467529297,
+            648.6580810546875,
+            89.09937286376953
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.7006993293762207,
+          "box": [
+            644.5347900390625,
+            455.6595764160156,
+            664.7832641601562,
+            500.6858215332031
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.6970705389976501,
+          "box": [
+            747.5233764648438,
+            556.9291381835938,
+            768.2911376953125,
+            596.5907592773438
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.6466306447982788,
+          "box": [
+            802.4213256835938,
+            405.1971130371094,
+            819.81591796875,
+            441.74591064453125
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.6010240316390991,
+          "box": [
+            530.731201171875,
+            330.0596923828125,
+            555.494140625,
+            376.0926513671875
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.49931904673576355,
+          "box": [
+            827.7030639648438,
+            375.28424072265625,
+            845.3777465820312,
+            398.735595703125
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.4317891597747803,
+          "box": [
+            568.9735717773438,
+            318.0158386230469,
+            594.8115234375,
+            364.0715637207031
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.3369501531124115,
+          "box": [
+            456.1561584472656,
+            300.4922180175781,
+            474.42352294921875,
+            343.04150390625
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.3358668386936188,
+          "box": [
+            608.9320678710938,
+            275.7208251953125,
+            624.5004272460938,
+            308.97052001953125
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.2744486927986145,
+          "box": [
+            620.7991943359375,
+            287.7684326171875,
+            643.6063842773438,
+            330.177001953125
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.2723819315433502,
+          "box": [
+            456.3057556152344,
+            300.13031005859375,
+            492.1253662109375,
+            343.35784912109375
+          ]
+        }
+      ]
+    },
+    {
+      "image": "9999945_00000_d_0000010.jpg",
+      "image_sha256": "86e913879d07651592d105fea74591812cdfbe81f0973fb37c44ec70943add9b",
+      "annotation_sha256": "a6e09e3a11e4dc565bfc47721fa3102735bb75aefc7c4af8e8a9feec35efaf02",
+      "width": 1400,
+      "height": 1050,
+      "inference_seconds": 1.0533377999672666,
+      "counts": {
+        "person": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 26,
+          "ignored_predictions": 0
+        },
+        "car": {
+          "true_positive": 1,
+          "false_positive": 5,
+          "false_negative": 8,
+          "ignored_predictions": 0
+        },
+        "truck": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 5,
+          "ignored_predictions": 0
+        },
+        "bus": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 0,
+          "ignored_predictions": 0
+        },
+        "motorcycle": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 7,
+          "ignored_predictions": 0
+        }
+      },
+      "predictions": [
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.6406652331352234,
+          "box": [
+            220.22459411621094,
+            782.6655883789062,
+            453.6268005371094,
+            1049.566650390625
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.5655426979064941,
+          "box": [
+            626.18896484375,
+            842.4918823242188,
+            683.3582153320312,
+            1005.0531616210938
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.43597376346588135,
+          "box": [
+            988.0054321289062,
+            844.7831420898438,
+            1101.2626953125,
+            1034.3828125
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.2968132793903351,
+          "box": [
+            443.6676940917969,
+            795.4053955078125,
+            498.8739013671875,
+            858.9571533203125
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.2645473778247833,
+          "box": [
+            1076.2454833984375,
+            886.5313720703125,
+            1199.7164306640625,
+            1034.0850830078125
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.2628634572029114,
+          "box": [
+            881.968994140625,
+            354.4223937988281,
+            962.031982421875,
+            419.7105407714844
+          ]
+        }
+      ]
+    },
+    {
+      "image": "9999951_00000_d_0000002.jpg",
+      "image_sha256": "0c2f5b3a0fe97c93a81a7631afd6aaf657d61b56b006519524b27ed4caa67c37",
+      "annotation_sha256": "b579436a56e5b90b6c1045c004ae020f7693605ccc5e1ecc8e7acc13ff5d4e96",
+      "width": 1400,
+      "height": 788,
+      "inference_seconds": 0.7602104999823496,
+      "counts": {
+        "person": {
+          "true_positive": 13,
+          "false_positive": 3,
+          "false_negative": 16,
+          "ignored_predictions": 0
+        },
+        "car": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 0,
+          "ignored_predictions": 0
+        },
+        "truck": {
+          "true_positive": 1,
+          "false_positive": 0,
+          "false_negative": 0,
+          "ignored_predictions": 0
+        },
+        "bus": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 0,
+          "ignored_predictions": 0
+        },
+        "motorcycle": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 0,
+          "ignored_predictions": 0
+        }
+      },
+      "predictions": [
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.6569897532463074,
+          "box": [
+            457.2513732910156,
+            274.2125549316406,
+            472.48095703125,
+            302.63702392578125
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.5548822283744812,
+          "box": [
+            680.1605834960938,
+            3.810678482055664,
+            689.4835815429688,
+            31.333894729614258
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.5265738368034363,
+          "box": [
+            693.81201171875,
+            294.029541015625,
+            706.1514282226562,
+            320.2710876464844
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.49991559982299805,
+          "box": [
+            292.8179931640625,
+            78.7640151977539,
+            304.9081726074219,
+            104.04621887207031
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.48285403847694397,
+          "box": [
+            452.72802734375,
+            169.17848205566406,
+            464.55499267578125,
+            195.43145751953125
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.4563969075679779,
+          "box": [
+            585.4498901367188,
+            593.8853149414062,
+            609.0557861328125,
+            620.979248046875
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.45215117931365967,
+          "box": [
+            683.1885375976562,
+            59.23210525512695,
+            691.1809692382812,
+            88.1613998413086
+          ]
+        },
+        {
+          "object_type": "truck",
+          "track_id": null,
+          "confidence": 0.4154997766017914,
+          "box": [
+            0.2394413948059082,
+            26.957807540893555,
+            150.1668243408203,
+            226.58387756347656
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.39793887734413147,
+          "box": [
+            601.796142578125,
+            152.2313995361328,
+            615.5641479492188,
+            177.27426147460938
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.395290344953537,
+          "box": [
+            584.1651611328125,
+            400.844482421875,
+            597.5715942382812,
+            421.90545654296875
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.3952700197696686,
+          "box": [
+            468.34033203125,
+            348.370361328125,
+            489.1376647949219,
+            383.01824951171875
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.3883366286754608,
+          "box": [
+            462.0058288574219,
+            163.76336669921875,
+            475.7760925292969,
+            192.32179260253906
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.37185174226760864,
+          "box": [
+            206.41445922851562,
+            594.4348754882812,
+            226.43988037109375,
+            627.3646850585938
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.35783591866493225,
+          "box": [
+            594.7415161132812,
+            261.6364440917969,
+            608.4563598632812,
+            288.7273864746094
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.334089070558548,
+          "box": [
+            696.7363891601562,
+            624.1317749023438,
+            708.9684448242188,
+            649.3037719726562
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.28719818592071533,
+          "box": [
+            587.2833251953125,
+            391.99334716796875,
+            607.8987426757812,
+            420.7457580566406
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.25350144505500793,
+          "box": [
+            451.6319580078125,
+            244.0838165283203,
+            465.2385559082031,
+            271.97393798828125
+          ]
+        }
+      ]
+    },
+    {
+      "image": "9999951_00000_d_0000132.jpg",
+      "image_sha256": "17fda8bf8972b27eae6ad42d76f8443b39e8018ed3acacb0f70c5a0ee673a95a",
+      "annotation_sha256": "17d6aa0335fdfbfdb53c7e544e68a3f4849fcf87c2f0d8e22843f7b2eccdc1b1",
+      "width": 1400,
+      "height": 788,
+      "inference_seconds": 0.7715321999858133,
+      "counts": {
+        "person": {
+          "true_positive": 1,
+          "false_positive": 0,
+          "false_negative": 3,
+          "ignored_predictions": 0
+        },
+        "car": {
+          "true_positive": 9,
+          "false_positive": 0,
+          "false_negative": 0,
+          "ignored_predictions": 0
+        },
+        "truck": {
+          "true_positive": 1,
+          "false_positive": 0,
+          "false_negative": 0,
+          "ignored_predictions": 0
+        },
+        "bus": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 0,
+          "ignored_predictions": 0
+        },
+        "motorcycle": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 1,
+          "ignored_predictions": 0
+        }
+      },
+      "predictions": [
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.8546499609947205,
+          "box": [
+            167.07601928710938,
+            424.7464904785156,
+            216.00738525390625,
+            468.44122314453125
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.8311414122581482,
+          "box": [
+            216.00469970703125,
+            491.3258361816406,
+            258.2843933105469,
+            537.5269165039062
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.8264419436454773,
+          "box": [
+            209.0009307861328,
+            675.7313842773438,
+            248.7804412841797,
+            741.862060546875
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.7954632639884949,
+          "box": [
+            650.4325561523438,
+            342.8721923828125,
+            673.9922485351562,
+            377.4622802734375
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.7883232831954956,
+          "box": [
+            618.9918212890625,
+            300.30169677734375,
+            643.7828979492188,
+            332.15106201171875
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.7690834999084473,
+          "box": [
+            731.668701171875,
+            520.3314819335938,
+            760.482177734375,
+            583.556640625
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.7040114998817444,
+          "box": [
+            628.2094116210938,
+            54.753910064697266,
+            645.1665649414062,
+            69.15939331054688
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.6722199320793152,
+          "box": [
+            21.288679122924805,
+            169.25582885742188,
+            42.09988021850586,
+            196.74221801757812
+          ]
+        },
+        {
+          "object_type": "truck",
+          "track_id": null,
+          "confidence": 0.4778560996055603,
+          "box": [
+            595.4993286132812,
+            45.61067581176758,
+            624.9205932617188,
+            80.51235961914062
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.38267263770103455,
+          "box": [
+            1306.1912841796875,
+            239.42027282714844,
+            1320.730224609375,
+            261.802490234375
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.2964310348033905,
+          "box": [
+            655.8860473632812,
+            25.902568817138672,
+            675.1416015625,
+            48.53473663330078
+          ]
+        }
+      ]
+    },
+    {
+      "image": "9999951_00000_d_0000202.jpg",
+      "image_sha256": "c84b9f61a60c4c1309edd8ca0bab7671b56a5e64605bf6e40804149843ab0c96",
+      "annotation_sha256": "0ca8700b7cd1b187b9ee7957ea26ffea94cca9095c8f04381b2fbae52f3ba961",
+      "width": 1400,
+      "height": 788,
+      "inference_seconds": 0.7875119000091217,
+      "counts": {
+        "person": {
+          "true_positive": 1,
+          "false_positive": 0,
+          "false_negative": 1,
+          "ignored_predictions": 0
+        },
+        "car": {
+          "true_positive": 28,
+          "false_positive": 0,
+          "false_negative": 28,
+          "ignored_predictions": 6
+        },
+        "truck": {
+          "true_positive": 2,
+          "false_positive": 2,
+          "false_negative": 1,
+          "ignored_predictions": 2
+        },
+        "bus": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 3,
+          "ignored_predictions": 0
+        },
+        "motorcycle": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 1,
+          "ignored_predictions": 0
+        }
+      },
+      "predictions": [
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.8612387180328369,
+          "box": [
+            991.1404418945312,
+            476.5283508300781,
+            1054.0950927734375,
+            504.2032775878906
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.8287201523780823,
+          "box": [
+            1100.3194580078125,
+            402.2995910644531,
+            1143.2752685546875,
+            428.57672119140625
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.8274726867675781,
+          "box": [
+            892.544921875,
+            702.7872314453125,
+            954.7474365234375,
+            768.7545166015625
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.8252572417259216,
+          "box": [
+            883.6166381835938,
+            530.6362915039062,
+            951.805908203125,
+            558.8648681640625
+          ]
+        },
+        {
+          "object_type": "truck",
+          "track_id": null,
+          "confidence": 0.8202818036079407,
+          "box": [
+            221.7819061279297,
+            347.8835754394531,
+            264.8653259277344,
+            428.4950256347656
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.7835596799850464,
+          "box": [
+            197.01358032226562,
+            636.6964111328125,
+            245.02076721191406,
+            720.7246704101562
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.7587329149246216,
+          "box": [
+            930.0070190429688,
+            430.2865905761719,
+            983.8592529296875,
+            462.99273681640625
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.7536839842796326,
+          "box": [
+            893.512939453125,
+            510.8290710449219,
+            948.5796508789062,
+            538.43505859375
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.7505534291267395,
+          "box": [
+            899.5995483398438,
+            488.1839294433594,
+            964.199951171875,
+            519.1654052734375
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.7491992115974426,
+          "box": [
+            601.4925537109375,
+            439.0804443359375,
+            652.5764770507812,
+            472.4549865722656
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.745410144329071,
+          "box": [
+            232.60211181640625,
+            237.50987243652344,
+            255.40805053710938,
+            263.23486328125
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.7232071757316589,
+          "box": [
+            1169.588134765625,
+            447.8345947265625,
+            1225.9656982421875,
+            482.0936279296875
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.720093846321106,
+          "box": [
+            74.6700668334961,
+            433.3974609375,
+            109.91586303710938,
+            470.0843200683594
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.7073523998260498,
+          "box": [
+            1101.53076171875,
+            368.18109130859375,
+            1156.822021484375,
+            397.14605712890625
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.6597552299499512,
+          "box": [
+            117.0963363647461,
+            484.5398254394531,
+            159.89268493652344,
+            533.0762939453125
+          ]
+        },
+        {
+          "object_type": "truck",
+          "track_id": null,
+          "confidence": 0.6242344975471497,
+          "box": [
+            131.65858459472656,
+            174.68287658691406,
+            168.89308166503906,
+            238.23129272460938
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.6202898621559143,
+          "box": [
+            1142.4376220703125,
+            393.857177734375,
+            1194.947265625,
+            420.03448486328125
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.618967592716217,
+          "box": [
+            1167.8619384765625,
+            408.63470458984375,
+            1215.988525390625,
+            430.42755126953125
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.6160948276519775,
+          "box": [
+            1156.9161376953125,
+            437.6076354980469,
+            1209.9998779296875,
+            465.2261962890625
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.5962945222854614,
+          "box": [
+            698.8236083984375,
+            395.3594970703125,
+            735.5625,
+            433.1933288574219
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.5869863033294678,
+          "box": [
+            267.7191162109375,
+            200.17184448242188,
+            288.6929931640625,
+            224.28936767578125
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.5678481459617615,
+          "box": [
+            1185.4442138671875,
+            418.4253234863281,
+            1232.6971435546875,
+            443.5491943359375
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.5578693151473999,
+          "box": [
+            232.26626586914062,
+            197.8880615234375,
+            250.5828399658203,
+            217.03517150878906
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.540679931640625,
+          "box": [
+            949.2046508789062,
+            392.5572509765625,
+            981.1102905273438,
+            415.4906311035156
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.5398023128509521,
+          "box": [
+            232.40174865722656,
+            160.04298400878906,
+            250.4952850341797,
+            182.15090942382812
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.5323883295059204,
+          "box": [
+            279.84307861328125,
+            313.2862548828125,
+            309.0637512207031,
+            354.8876953125
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.5193646550178528,
+          "box": [
+            1226.5421142578125,
+            438.028076171875,
+            1278.92138671875,
+            467.99530029296875
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.48804107308387756,
+          "box": [
+            180.40032958984375,
+            214.0446319580078,
+            200.56640625,
+            235.35426330566406
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.47919854521751404,
+          "box": [
+            263.9268798828125,
+            164.6599884033203,
+            280.37811279296875,
+            183.6221160888672
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.437216579914093,
+          "box": [
+            235.78277587890625,
+            116.56365966796875,
+            248.62567138671875,
+            130.49830627441406
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.43542951345443726,
+          "box": [
+            285.2403869628906,
+            434.5386047363281,
+            319.95306396484375,
+            494.1700439453125
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.4181591868400574,
+          "box": [
+            3.522167444229126,
+            360.77001953125,
+            32.32073974609375,
+            392.60675048828125
+          ]
+        },
+        {
+          "object_type": "truck",
+          "track_id": null,
+          "confidence": 0.39407819509506226,
+          "box": [
+            285.56280517578125,
+            434.6749267578125,
+            319.87640380859375,
+            494.40753173828125
+          ]
+        },
+        {
+          "object_type": "truck",
+          "track_id": null,
+          "confidence": 0.3902379870414734,
+          "box": [
+            1074.927978515625,
+            194.7616424560547,
+            1142.263671875,
+            242.50892639160156
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.38697904348373413,
+          "box": [
+            160.79241943359375,
+            312.6017761230469,
+            188.01345825195312,
+            340.63140869140625
+          ]
+        },
+        {
+          "object_type": "truck",
+          "track_id": null,
+          "confidence": 0.3736436665058136,
+          "box": [
+            1263.8143310546875,
+            336.9855041503906,
+            1397.9117431640625,
+            408.0587463378906
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.36811816692352295,
+          "box": [
+            730.5072631835938,
+            188.49742126464844,
+            757.958984375,
+            201.1375274658203
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.3482225239276886,
+          "box": [
+            23.498668670654297,
+            334.2096252441406,
+            70.6250228881836,
+            358.6040344238281
+          ]
+        },
+        {
+          "object_type": "truck",
+          "track_id": null,
+          "confidence": 0.32344186305999756,
+          "box": [
+            280.2382507324219,
+            313.4516906738281,
+            308.794189453125,
+            355.3511962890625
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.290322870016098,
+          "box": [
+            674.9189453125,
+            399.503173828125,
+            683.512451171875,
+            418.1383972167969
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.25007519125938416,
+          "box": [
+            884.8558959960938,
+            246.3754425048828,
+            916.3076171875,
+            263.4559631347656
+          ]
+        }
+      ]
+    },
+    {
+      "image": "9999955_00000_d_0000064.jpg",
+      "image_sha256": "07c4beb889d41d0e4e3e345799c2c2a5b75174a5c50906777e0e6a6b7a5e284c",
+      "annotation_sha256": "e64fcb63f0be1d1edacb622274dabf98190a8825cfac49c9f5aab12fae71ea93",
+      "width": 1400,
+      "height": 788,
+      "inference_seconds": 0.8143895999528468,
+      "counts": {
+        "person": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 0,
+          "ignored_predictions": 0
+        },
+        "car": {
+          "true_positive": 4,
+          "false_positive": 0,
+          "false_negative": 6,
+          "ignored_predictions": 1
+        },
+        "truck": {
+          "true_positive": 0,
+          "false_positive": 3,
+          "false_negative": 0,
+          "ignored_predictions": 0
+        },
+        "bus": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 1,
+          "ignored_predictions": 0
+        },
+        "motorcycle": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 0,
+          "ignored_predictions": 0
+        }
+      },
+      "predictions": [
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.674368679523468,
+          "box": [
+            565.1424560546875,
+            659.4595336914062,
+            606.83203125,
+            724.8255004882812
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.6146544814109802,
+          "box": [
+            632.1829833984375,
+            267.22760009765625,
+            659.528564453125,
+            302.816162109375
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.5269446969032288,
+          "box": [
+            640.169677734375,
+            368.1086120605469,
+            669.1433715820312,
+            411.8769836425781
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.5045262575149536,
+          "box": [
+            698.7007446289062,
+            152.80117797851562,
+            718.8352661132812,
+            176.18121337890625
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.4414964020252228,
+          "box": [
+            675.43212890625,
+            239.181396484375,
+            697.158935546875,
+            270.20294189453125
+          ]
+        },
+        {
+          "object_type": "truck",
+          "track_id": null,
+          "confidence": 0.42921021580696106,
+          "box": [
+            943.643798828125,
+            373.2343444824219,
+            1344.953369140625,
+            782.16015625
+          ]
+        },
+        {
+          "object_type": "truck",
+          "track_id": null,
+          "confidence": 0.2570929229259491,
+          "box": [
+            1245.1622314453125,
+            20.523521423339844,
+            1399.72607421875,
+            141.0270538330078
+          ]
+        },
+        {
+          "object_type": "truck",
+          "track_id": null,
+          "confidence": 0.25051918625831604,
+          "box": [
+            664.1117553710938,
+            160.36349487304688,
+            687.3480224609375,
+            188.67176818847656
+          ]
+        }
+      ]
+    },
+    {
+      "image": "9999956_00000_d_0000078.jpg",
+      "image_sha256": "7ac40a7773f9f62629847cc042b90ab60863e0e782081d77031fc4a875aa5b26",
+      "annotation_sha256": "3cd76811b3576fcf4935542315f71f336d3137812c9dd474c5915802277dba5c",
+      "width": 1400,
+      "height": 788,
+      "inference_seconds": 0.8318947000079788,
+      "counts": {
+        "person": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 7,
+          "ignored_predictions": 0
+        },
+        "car": {
+          "true_positive": 1,
+          "false_positive": 0,
+          "false_negative": 20,
+          "ignored_predictions": 0
+        },
+        "truck": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 4,
+          "ignored_predictions": 0
+        },
+        "bus": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 3,
+          "ignored_predictions": 0
+        },
+        "motorcycle": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 2,
+          "ignored_predictions": 0
+        }
+      },
+      "predictions": [
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.41075628995895386,
+          "box": [
+            1267.920654296875,
+            93.94100952148438,
+            1291.875244140625,
+            110.86756134033203
+          ]
+        }
+      ]
+    },
+    {
+      "image": "9999964_00000_d_0000053.jpg",
+      "image_sha256": "a8a18d9b8d396d9da0ff00fcb81d360f91b8192112c5f90b199d5aafedfcb571",
+      "annotation_sha256": "61c2110ba0b2398a97130b187cd9a59c22376cbe9f23917b3048bf5debfb0b8a",
+      "width": 1400,
+      "height": 1050,
+      "inference_seconds": 1.0332764000049792,
+      "counts": {
+        "person": {
+          "true_positive": 7,
+          "false_positive": 2,
+          "false_negative": 5,
+          "ignored_predictions": 0
+        },
+        "car": {
+          "true_positive": 32,
+          "false_positive": 3,
+          "false_negative": 13,
+          "ignored_predictions": 1
+        },
+        "truck": {
+          "true_positive": 1,
+          "false_positive": 0,
+          "false_negative": 1,
+          "ignored_predictions": 0
+        },
+        "bus": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 0,
+          "ignored_predictions": 0
+        },
+        "motorcycle": {
+          "true_positive": 1,
+          "false_positive": 0,
+          "false_negative": 1,
+          "ignored_predictions": 0
+        }
+      },
+      "predictions": [
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.9020892381668091,
+          "box": [
+            1302.4764404296875,
+            805.1322021484375,
+            1399.697265625,
+            868.4927978515625
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.9018102884292603,
+          "box": [
+            140.2635955810547,
+            660.3323364257812,
+            242.6533203125,
+            726.5569458007812
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.8941980600357056,
+          "box": [
+            463.0614013671875,
+            907.2198486328125,
+            620.8792114257812,
+            1045.4425048828125
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.8940566182136536,
+          "box": [
+            0.13172030448913574,
+            585.7334594726562,
+            80.10718536376953,
+            626.8190307617188
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.8641948699951172,
+          "box": [
+            446.0736389160156,
+            750.4281616210938,
+            540.8359985351562,
+            843.283203125
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.8598321676254272,
+          "box": [
+            874.1639404296875,
+            614.86572265625,
+            960.443603515625,
+            654.9248657226562
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.8592767119407654,
+          "box": [
+            1098.4576416015625,
+            649.7405395507812,
+            1196.8258056640625,
+            695.457763671875
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.8457190990447998,
+          "box": [
+            0.23319333791732788,
+            630.5520629882812,
+            28.7646541595459,
+            672.3743896484375
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.8420864343643188,
+          "box": [
+            631.59521484375,
+            525.41943359375,
+            665.5369873046875,
+            555.4849853515625
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.8317840099334717,
+          "box": [
+            812.6799926757812,
+            658.80224609375,
+            922.0747680664062,
+            710.3698120117188
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.8306869268417358,
+          "box": [
+            455.5997314453125,
+            669.8505859375,
+            523.511474609375,
+            735.7393798828125
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.8095312118530273,
+          "box": [
+            513.41162109375,
+            505.3338623046875,
+            542.0757446289062,
+            534.6166381835938
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.8048807978630066,
+          "box": [
+            861.6963500976562,
+            597.5458374023438,
+            952.83837890625,
+            631.0504760742188
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.8035376071929932,
+          "box": [
+            939.3302612304688,
+            625.0123901367188,
+            1007.1575317382812,
+            677.6605834960938
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.797142744064331,
+          "box": [
+            526.204345703125,
+            590.9048461914062,
+            565.6632080078125,
+            631.036865234375
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.7967521548271179,
+          "box": [
+            813.7511596679688,
+            523.5358276367188,
+            879.6286010742188,
+            551.3212280273438
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.7800095677375793,
+          "box": [
+            719.0130004882812,
+            558.98291015625,
+            766.6410522460938,
+            604.960693359375
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.7796885371208191,
+          "box": [
+            563.943359375,
+            509.2263488769531,
+            592.9908447265625,
+            536.5552978515625
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.7742063403129578,
+          "box": [
+            474.9951171875,
+            620.8865966796875,
+            495.62457275390625,
+            656.5247802734375
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.7369967699050903,
+          "box": [
+            1.76383376121521,
+            568.0515747070312,
+            102.11003112792969,
+            604.9258422851562
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.722025990486145,
+          "box": [
+            1381.465576171875,
+            875.7033081054688,
+            1399.7388916015625,
+            916.3878173828125
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.7159960269927979,
+          "box": [
+            527.059814453125,
+            422.9847412109375,
+            546.2973022460938,
+            442.9167785644531
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.699133038520813,
+          "box": [
+            104.55426025390625,
+            623.4552001953125,
+            126.34813690185547,
+            661.1095581054688
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.6912511587142944,
+          "box": [
+            560.8693237304688,
+            436.156494140625,
+            583.2715454101562,
+            457.7759704589844
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.6904497146606445,
+          "box": [
+            823.1989135742188,
+            750.5474243164062,
+            844.3009033203125,
+            788.729736328125
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.6564834117889404,
+          "box": [
+            1017.4625244140625,
+            697.3558349609375,
+            1030.3291015625,
+            736.8029174804688
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.6397393345832825,
+          "box": [
+            803.66845703125,
+            510.79254150390625,
+            865.2498168945312,
+            537.184326171875
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.6273316144943237,
+          "box": [
+            1029.72705078125,
+            692.946533203125,
+            1047.3543701171875,
+            731.592041015625
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.6002540588378906,
+          "box": [
+            0.12098491191864014,
+            546.3077392578125,
+            46.20876693725586,
+            578.5154418945312
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.5965743064880371,
+          "box": [
+            63.10512924194336,
+            540.5255737304688,
+            148.34730529785156,
+            568.818115234375
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.5761698484420776,
+          "box": [
+            196.0916290283203,
+            601.4744873046875,
+            210.25511169433594,
+            636.3623657226562
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.5667839646339417,
+          "box": [
+            72.83060455322266,
+            526.3716430664062,
+            161.73904418945312,
+            558.365234375
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.5554596781730652,
+          "box": [
+            560.3673095703125,
+            363.3358459472656,
+            577.9153442382812,
+            379.2928161621094
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.554094672203064,
+          "box": [
+            0.097409188747406,
+            871.3003540039062,
+            22.7939453125,
+            913.1773071289062
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.5513975024223328,
+          "box": [
+            557.4861450195312,
+            395.9656066894531,
+            575.3995971679688,
+            415.0807189941406
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.5494616627693176,
+          "box": [
+            44.939334869384766,
+            555.6642456054688,
+            138.92282104492188,
+            588.0262451171875
+          ]
+        },
+        {
+          "object_type": "truck",
+          "track_id": null,
+          "confidence": 0.5422895550727844,
+          "box": [
+            1047.3623046875,
+            683.2539672851562,
+            1200.02294921875,
+            757.810546875
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.5316097736358643,
+          "box": [
+            0.04760518670082092,
+            682.3648681640625,
+            13.108525276184082,
+            712.4893188476562
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.4412074387073517,
+          "box": [
+            146.00851440429688,
+            640.4513549804688,
+            161.50439453125,
+            682.7930297851562
+          ]
+        },
+        {
+          "object_type": "motorcycle",
+          "track_id": null,
+          "confidence": 0.4190899431705475,
+          "box": [
+            129.19883728027344,
+            654.4437866210938,
+            178.45196533203125,
+            686.6779174804688
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.3941749930381775,
+          "box": [
+            590.6029663085938,
+            358.7254943847656,
+            604.8945922851562,
+            370.38824462890625
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.3786861300468445,
+          "box": [
+            208.35968017578125,
+            606.2279052734375,
+            224.50149536132812,
+            634.3778076171875
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.3560429513454437,
+          "box": [
+            536.00048828125,
+            369.02239990234375,
+            551.2088623046875,
+            382.1178894042969
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.3216557800769806,
+          "box": [
+            789.4239501953125,
+            478.37030029296875,
+            829.1726684570312,
+            498.4706115722656
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.2703816294670105,
+          "box": [
+            442.8216552734375,
+            376.88818359375,
+            459.70806884765625,
+            393.12261962890625
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.2683849036693573,
+          "box": [
+            561.4893798828125,
+            340.203857421875,
+            574.0217895507812,
+            351.6760559082031
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.2623459994792938,
+          "box": [
+            585.976806640625,
+            347.2077331542969,
+            599.1036987304688,
+            357.61065673828125
+          ]
+        }
+      ]
+    },
+    {
+      "image": "9999966_00000_d_0000001.jpg",
+      "image_sha256": "0991c51ca880498b46f92b5af146908c663c32177352a4457e166e17a9a91a1f",
+      "annotation_sha256": "d6b532b3d18857306fb47dd273bac491ea7c9fac99616bcc88e9c327dd8b8634",
+      "width": 1400,
+      "height": 1050,
+      "inference_seconds": 1.0046495999558829,
+      "counts": {
+        "person": {
+          "true_positive": 14,
+          "false_positive": 5,
+          "false_negative": 14,
+          "ignored_predictions": 0
+        },
+        "car": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 0,
+          "ignored_predictions": 0
+        },
+        "truck": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 0,
+          "ignored_predictions": 0
+        },
+        "bus": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 0,
+          "ignored_predictions": 0
+        },
+        "motorcycle": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 2,
+          "ignored_predictions": 0
+        }
+      },
+      "predictions": [
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.7837545275688171,
+          "box": [
+            165.13433837890625,
+            323.8099365234375,
+            188.60096740722656,
+            374.68267822265625
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.6498199701309204,
+          "box": [
+            736.5534057617188,
+            265.91339111328125,
+            753.1172485351562,
+            306.7477111816406
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.6336645483970642,
+          "box": [
+            803.6241455078125,
+            880.2750244140625,
+            857.9342041015625,
+            991.4209594726562
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.6166555285453796,
+          "box": [
+            839.5970458984375,
+            268.35491943359375,
+            857.5552978515625,
+            315.2174072265625
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.5963761806488037,
+          "box": [
+            763.8182983398438,
+            280.5273132324219,
+            779.4953002929688,
+            319.88897705078125
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.5963130593299866,
+          "box": [
+            228.57655334472656,
+            206.2598876953125,
+            244.53500366210938,
+            241.5259246826172
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.5792732834815979,
+          "box": [
+            770.29638671875,
+            233.00271606445312,
+            784.435546875,
+            258.64434814453125
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.5489953756332397,
+          "box": [
+            721.497802734375,
+            313.5836181640625,
+            737.3192749023438,
+            344.5080871582031
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.5370861887931824,
+          "box": [
+            775.899169921875,
+            913.127197265625,
+            838.2461547851562,
+            994.338623046875
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.5250152349472046,
+          "box": [
+            224.56124877929688,
+            347.32843017578125,
+            244.55389404296875,
+            383.840087890625
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.470982164144516,
+          "box": [
+            803.0242309570312,
+            297.5440368652344,
+            825.2334594726562,
+            330.2304992675781
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.4509598910808563,
+          "box": [
+            797.5717163085938,
+            260.6964111328125,
+            819.6871948242188,
+            296.19189453125
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.4043876528739929,
+          "box": [
+            710.43359375,
+            242.64596557617188,
+            722.8827514648438,
+            265.7870788574219
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.3984447121620178,
+          "box": [
+            757.9786376953125,
+            396.94036865234375,
+            782.6422119140625,
+            455.27105712890625
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.39452823996543884,
+          "box": [
+            498.5219421386719,
+            389.6603698730469,
+            519.4814453125,
+            449.0589294433594
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.36160436272621155,
+          "box": [
+            748.1024169921875,
+            354.6597900390625,
+            772.4514770507812,
+            419.4671325683594
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.30478692054748535,
+          "box": [
+            928.8137817382812,
+            341.9359130859375,
+            938.8615112304688,
+            367.2311706542969
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.28065255284309387,
+          "box": [
+            824.3234252929688,
+            216.86924743652344,
+            832.7374877929688,
+            233.61749267578125
+          ]
+        },
+        {
+          "object_type": "person",
+          "track_id": null,
+          "confidence": 0.26521366834640503,
+          "box": [
+            833.3244018554688,
+            226.52447509765625,
+            848.5172729492188,
+            248.74180603027344
+          ]
+        }
+      ]
+    },
+    {
+      "image": "9999975_00000_d_0000030.jpg",
+      "image_sha256": "35d575a9c2f72472d70a49383f201aa353f461baba610a4accb5bad1589a59e6",
+      "annotation_sha256": "d094b4bd2c17b0768dcf52ee439c36e1be776e5696dbc7998482db4a9c3e630c",
+      "width": 1400,
+      "height": 1050,
+      "inference_seconds": 1.0027147000073455,
+      "counts": {
+        "person": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 3,
+          "ignored_predictions": 0
+        },
+        "car": {
+          "true_positive": 2,
+          "false_positive": 0,
+          "false_negative": 96,
+          "ignored_predictions": 0
+        },
+        "truck": {
+          "true_positive": 0,
+          "false_positive": 1,
+          "false_negative": 1,
+          "ignored_predictions": 0
+        },
+        "bus": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 0,
+          "ignored_predictions": 0
+        },
+        "motorcycle": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 7,
+          "ignored_predictions": 0
+        }
+      },
+      "predictions": [
+        {
+          "object_type": "truck",
+          "track_id": null,
+          "confidence": 0.3815039396286011,
+          "box": [
+            936.2467651367188,
+            645.3855590820312,
+            1146.09814453125,
+            997.9949340820312
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.3633284866809845,
+          "box": [
+            809.674072265625,
+            277.32769775390625,
+            841.723388671875,
+            294.8668212890625
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.32763174176216125,
+          "box": [
+            1074.6995849609375,
+            310.0023193359375,
+            1108.544677734375,
+            325.91510009765625
+          ]
+        }
+      ]
+    },
+    {
+      "image": "9999997_00000_d_0000002.jpg",
+      "image_sha256": "3f97efa33a1f8cc9be9c3c112259526f44376d94f0411a247bce8486bf2fd325",
+      "annotation_sha256": "77cf031bb1334ce02658b4db921fb1a4a1489eb9dc056efc708425e02d72b662",
+      "width": 1400,
+      "height": 1050,
+      "inference_seconds": 1.0700495000346564,
+      "counts": {
+        "person": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 1,
+          "ignored_predictions": 0
+        },
+        "car": {
+          "true_positive": 13,
+          "false_positive": 2,
+          "false_negative": 5,
+          "ignored_predictions": 0
+        },
+        "truck": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 0,
+          "ignored_predictions": 0
+        },
+        "bus": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 0,
+          "ignored_predictions": 0
+        },
+        "motorcycle": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 0,
+          "ignored_predictions": 0
+        }
+      },
+      "predictions": [
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.8536534309387207,
+          "box": [
+            479.9999084472656,
+            816.8240356445312,
+            528.3096313476562,
+            878.039306640625
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.7868767380714417,
+          "box": [
+            437.8550720214844,
+            776.1659545898438,
+            483.7698669433594,
+            828.1220092773438
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.7719951272010803,
+          "box": [
+            395.4447021484375,
+            835.8463134765625,
+            456.4237976074219,
+            901.3998413085938
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.7345654368400574,
+          "box": [
+            493.8756408691406,
+            781.5319213867188,
+            531.3796997070312,
+            822.9923706054688
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.7052443027496338,
+          "box": [
+            479.63995361328125,
+            722.3507080078125,
+            511.2935485839844,
+            749.8530883789062
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.5929076671600342,
+          "box": [
+            522.6671752929688,
+            736.0827026367188,
+            552.5537109375,
+            759.124267578125
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.5373652577400208,
+          "box": [
+            552.7125244140625,
+            605.568115234375,
+            566.0410766601562,
+            618.029052734375
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.5263575315475464,
+          "box": [
+            625.7650146484375,
+            613.508544921875,
+            638.6874389648438,
+            625.7774658203125
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.48919057846069336,
+          "box": [
+            462.4747009277344,
+            749.7625732421875,
+            497.9677734375,
+            791.3490600585938
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.3878927528858185,
+          "box": [
+            0.07022544741630554,
+            673.0936279296875,
+            11.78204345703125,
+            688.7968139648438
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.3596425950527191,
+          "box": [
+            565.1441650390625,
+            621.798095703125,
+            577.6053466796875,
+            635.3492431640625
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.3139825463294983,
+          "box": [
+            529.0026245117188,
+            719.5623779296875,
+            552.492431640625,
+            738.0279541015625
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.3087671995162964,
+          "box": [
+            616.96142578125,
+            592.508544921875,
+            628.308837890625,
+            602.5862426757812
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.28980743885040283,
+          "box": [
+            561.0305786132812,
+            594.3456420898438,
+            574.0594482421875,
+            606.2752685546875
+          ]
+        },
+        {
+          "object_type": "car",
+          "track_id": null,
+          "confidence": 0.2740093767642975,
+          "box": [
+            506.41851806640625,
+            680.9830322265625,
+            529.259521484375,
+            700.957275390625
+          ]
+        }
+      ]
+    }
+  ],
+  "note": "Exploratory raw-detector evaluation on a random DET training subset, not a held-out or official VisDrone score. Person merges categories 1 and 2; categories 3, 5, 7, 8, 11 and ignored/score-zero boxes are unscored. Unmatched predictions overlapping unscored regions by 50% of prediction area are ignored. RSS is sampled between images and can miss peaks. Inference timing includes first-call warmup and excludes model construction.",
+  "model": "yolo11m.pt",
+  "model_sha256": "d5ffc1a674953a08e11a8d21e022781b1b23a19b730afc309290bd9fb5305b95",
+  "confidence": 0.25
+}

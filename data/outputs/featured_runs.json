@@ -1,0 +1,56 @@
+[
+    {
+        "id": "demo-property-day_text",
+        "title": "Property day: routine traffic and a midnight loiterer"
+    },
+    {
+        "id": "night-perimeter-breach_text",
+        "title": "Night perimeter breach at the warehouse"
+    },
+    {
+        "id": "night-vehicle-recon_text",
+        "title": "Repeat night vehicle and a battery emergency"
+    },
+    {
+        "id": "daytime-deliveries_text",
+        "title": "Routine daytime deliveries (negative control)"
+    },
+    {
+        "id": "47902-452168399-medium_yolo11m_1280_c025",
+        "title": "Real video: moving-camera road patrol",
+        "description": "YOLO11m at 1280 px, 0.25 confidence, 5 fps sampling. Best of the parameter trials on this clip; no zones are configured for a moving camera, so no alerts are expected."
+    },
+    {
+        "id": "168811-839864556_yolo11m_1280_c025",
+        "title": "Real video: overhead roundabout traffic",
+        "description": "YOLO11m at 1280 px on 4K overhead footage. Removed the false truck labels seen with YOLO11n at lower thresholds; no property zones exist in this public traffic clip."
+    },
+    {
+        "id": "VisDrone-uav0000086_00000_verified",
+        "title": "VisDrone 086: crowd at basketball courts (verified)"
+    },
+    {
+        "id": "VisDrone-uav0000117_02622_verified",
+        "title": "VisDrone 117: night intersection (verified, held-out)"
+    },
+    {
+        "id": "VisDrone-uav0000137_00458_verified",
+        "title": "VisDrone 137: busy crossroads (verified)"
+    },
+    {
+        "id": "VisDrone-uav0000182_00000_verified",
+        "title": "VisDrone 182: shopping street (verified)"
+    },
+    {
+        "id": "VisDrone-uav0000268_05773_verified",
+        "title": "VisDrone 268: 4K highway approach (verified, held-out)"
+    },
+    {
+        "id": "VisDrone-uav0000305_00000_verified",
+        "title": "VisDrone 305: top-down junction with buses (verified)"
+    },
+    {
+        "id": "VisDrone-uav0000339_00001_verified",
+        "title": "VisDrone 339: road at sunset (verified, held-out)"
+    }
+]

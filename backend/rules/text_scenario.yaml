@@ -1,0 +1,8 @@
+night_start_hour: 22
+night_end_hour: 6
+loiter_seconds: 120
+max_observation_gap_seconds: 150
+low_battery_percent: 20
+restricted_zones: [warehouse, server room, pool]
+after_hours_vehicles: true
+repeat_visit_threshold: 3

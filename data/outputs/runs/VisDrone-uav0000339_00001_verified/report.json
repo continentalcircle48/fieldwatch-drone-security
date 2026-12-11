@@ -1,0 +1,3808 @@
+{
+  "scenario": {
+    "title": "VisDrone: Arterial road at sunset",
+    "source": "VisDrone2019-MOT-val/uav0000339_00001_v",
+    "rules": {
+      "night_start_hour": 22,
+      "night_end_hour": 6,
+      "loiter_seconds": 600,
+      "max_observation_gap_seconds": 2,
+      "low_battery_percent": 20,
+      "crowd_threshold": 25
+    },
+    "purpose": "Real drone footage (275 frames, 1904x1071) analyzed every 6th frame and verified box by box against the dataset's ground truth. This sequence is in the held-out test split.",
+    "ground_truth_check": {
+      "split": "held-out test",
+      "analyzed_frames": 46,
+      "final": {
+        "person": {
+          "true_positive": 593,
+          "false_positive": 222,
+          "false_negative": 325,
+          "ignored_predictions": 201,
+          "precision": 0.7276,
+          "recall": 0.646,
+          "f1": 0.6844,
+          "false_positive_causes": {
+            "background": 127,
+            "poor_box": 93,
+            "duplicate": 2
+          },
+          "miss_causes": {
+            "tiny_under_16px": 69,
+            "missed": 217,
+            "heavily_occluded": 38,
+            "detected_as_other_class": 1
+          }
+        },
+        "car": {
+          "true_positive": 383,
+          "false_positive": 83,
+          "false_negative": 115,
+          "ignored_predictions": 137,
+          "precision": 0.8219,
+          "recall": 0.7691,
+          "f1": 0.7946,
+          "false_positive_causes": {
+            "poor_box": 28,
+            "background": 55
+          },
+          "miss_causes": {
+            "missed": 115
+          }
+        },
+        "truck": {
+          "true_positive": 23,
+          "false_positive": 2,
+          "false_negative": 1,
+          "ignored_predictions": 43,
+          "precision": 0.92,
+          "recall": 0.9583,
+          "f1": 0.9388,
+          "false_positive_causes": {
+            "background": 1,
+            "poor_box": 1
+          },
+          "miss_causes": {
+            "missed": 1
+          }
+        },
+        "bus": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 0,
+          "ignored_predictions": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "false_positive_causes": {},
+          "miss_causes": {}
+        },
+        "all": {
+          "true_positive": 999,
+          "false_positive": 307,
+          "false_negative": 441,
+          "precision": 0.7649,
+          "recall": 0.6937,
+          "f1": 0.7276
+        }
+      },
+      "baseline": {
+        "person": {
+          "true_positive": 203,
+          "false_positive": 10,
+          "false_negative": 715,
+          "ignored_predictions": 41,
+          "precision": 0.9531,
+          "recall": 0.2211,
+          "f1": 0.359,
+          "false_positive_causes": {
+            "background": 4,
+            "poor_box": 6
+          },
+          "miss_causes": {
+            "missed": 565,
+            "tiny_under_16px": 106,
+            "heavily_occluded": 44
+          }
+        },
+        "car": {
+          "true_positive": 260,
+          "false_positive": 38,
+          "false_negative": 238,
+          "ignored_predictions": 93,
+          "precision": 0.8725,
+          "recall": 0.5221,
+          "f1": 0.6533,
+          "false_positive_causes": {
+            "background": 14,
+            "poor_box": 24
+          },
+          "miss_causes": {
+            "missed": 238
+          }
+        },
+        "truck": {
+          "true_positive": 20,
+          "false_positive": 0,
+          "false_negative": 4,
+          "ignored_predictions": 10,
+          "precision": 1.0,
+          "recall": 0.8333,
+          "f1": 0.9091,
+          "false_positive_causes": {},
+          "miss_causes": {
+            "missed": 4
+          }
+        },
+        "bus": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 0,
+          "ignored_predictions": 2,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "false_positive_causes": {},
+          "miss_causes": {}
+        },
+        "all": {
+          "true_positive": 483,
+          "false_positive": 48,
+          "false_negative": 957,
+          "precision": 0.9096,
+          "recall": 0.3354,
+          "f1": 0.4901
+        }
+      },
+      "final_config": {
+        "sources": {
+          "aerial-1280": {
+            "person": 0.45,
+            "car": 0.575,
+            "truck": 0.3,
+            "bus": 0.75,
+            "motorcycle": 0.4
+          },
+          "yolo11m-1280": {
+            "person": 0.15,
+            "car": 0.35
+          }
+        },
+        "van_as_car": true,
+        "nms_iou": 0.5,
+        "vehicle_nms": 0.7,
+        "track": {
+          "min_length": 1,
+          "vote": false,
+          "camera_motion": true,
+          "fuse_score": false,
+          "match_thresh": 0.95,
+          "track_buffer": 15
+        },
+        "large_frames": {
+          "min_width": 2560,
+          "sources": {
+            "aerial-1280": {
+              "person": 0.45,
+              "truck": 0.3,
+              "bus": 0.75,
+              "motorcycle": 0.4
+            },
+            "aerial-1280-tiled": {
+              "car": 0.65
+            },
+            "yolo11m-1280": {
+              "person": 0.15,
+              "car": 0.35
+            }
+          }
+        }
+      },
+      "baseline_config": {
+        "sources": {
+          "yolo11m-1280": {
+            "person": 0.25,
+            "car": 0.25,
+            "truck": 0.25,
+            "bus": 0.25,
+            "motorcycle": 0.25
+          }
+        },
+        "van_as_car": false,
+        "nms_iou": 1.01,
+        "track": {
+          "pipeline_default": true,
+          "min_length": 1,
+          "vote": false
+        }
+      },
+      "camera_motion_samples": {
+        "unknown": 1,
+        "hovering": 17,
+        "moving": 28
+      }
+    }
+  },
+  "note": "Real VisDrone video verified against ground truth; battery, altitude and clock are simulated.",
+  "analysis": {
+    "run_id": "VisDrone-uav0000339_00001_verified",
+    "kind": "video",
+    "title": "VisDrone: Arterial road at sunset",
+    "purpose": "Real drone footage (275 frames, 1904x1071) analyzed every 6th frame and verified box by box against the dataset's ground truth. This sequence is in the held-out test split.",
+    "ground_truth": {
+      "split": "held-out test",
+      "analyzed_frames": 46,
+      "final": {
+        "person": {
+          "true_positive": 593,
+          "false_positive": 222,
+          "false_negative": 325,
+          "ignored_predictions": 201,
+          "precision": 0.7276,
+          "recall": 0.646,
+          "f1": 0.6844,
+          "false_positive_causes": {
+            "background": 127,
+            "poor_box": 93,
+            "duplicate": 2
+          },
+          "miss_causes": {
+            "tiny_under_16px": 69,
+            "missed": 217,
+            "heavily_occluded": 38,
+            "detected_as_other_class": 1
+          }
+        },
+        "car": {
+          "true_positive": 383,
+          "false_positive": 83,
+          "false_negative": 115,
+          "ignored_predictions": 137,
+          "precision": 0.8219,
+          "recall": 0.7691,
+          "f1": 0.7946,
+          "false_positive_causes": {
+            "poor_box": 28,
+            "background": 55
+          },
+          "miss_causes": {
+            "missed": 115
+          }
+        },
+        "truck": {
+          "true_positive": 23,
+          "false_positive": 2,
+          "false_negative": 1,
+          "ignored_predictions": 43,
+          "precision": 0.92,
+          "recall": 0.9583,
+          "f1": 0.9388,
+          "false_positive_causes": {
+            "background": 1,
+            "poor_box": 1
+          },
+          "miss_causes": {
+            "missed": 1
+          }
+        },
+        "bus": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 0,
+          "ignored_predictions": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "false_positive_causes": {},
+          "miss_causes": {}
+        },
+        "all": {
+          "true_positive": 999,
+          "false_positive": 307,
+          "false_negative": 441,
+          "precision": 0.7649,
+          "recall": 0.6937,
+          "f1": 0.7276
+        }
+      },
+      "baseline": {
+        "person": {
+          "true_positive": 203,
+          "false_positive": 10,
+          "false_negative": 715,
+          "ignored_predictions": 41,
+          "precision": 0.9531,
+          "recall": 0.2211,
+          "f1": 0.359,
+          "false_positive_causes": {
+            "background": 4,
+            "poor_box": 6
+          },
+          "miss_causes": {
+            "missed": 565,
+            "tiny_under_16px": 106,
+            "heavily_occluded": 44
+          }
+        },
+        "car": {
+          "true_positive": 260,
+          "false_positive": 38,
+          "false_negative": 238,
+          "ignored_predictions": 93,
+          "precision": 0.8725,
+          "recall": 0.5221,
+          "f1": 0.6533,
+          "false_positive_causes": {
+            "background": 14,
+            "poor_box": 24
+          },
+          "miss_causes": {
+            "missed": 238
+          }
+        },
+        "truck": {
+          "true_positive": 20,
+          "false_positive": 0,
+          "false_negative": 4,
+          "ignored_predictions": 10,
+          "precision": 1.0,
+          "recall": 0.8333,
+          "f1": 0.9091,
+          "false_positive_causes": {},
+          "miss_causes": {
+            "missed": 4
+          }
+        },
+        "bus": {
+          "true_positive": 0,
+          "false_positive": 0,
+          "false_negative": 0,
+          "ignored_predictions": 2,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "false_positive_causes": {},
+          "miss_causes": {}
+        },
+        "all": {
+          "true_positive": 483,
+          "false_positive": 48,
+          "false_negative": 957,
+          "precision": 0.9096,
+          "recall": 0.3354,
+          "f1": 0.4901
+        }
+      },
+      "final_config": {
+        "sources": {
+          "aerial-1280": {
+            "person": 0.45,
+            "car": 0.575,
+            "truck": 0.3,
+            "bus": 0.75,
+            "motorcycle": 0.4
+          },
+          "yolo11m-1280": {
+            "person": 0.15,
+            "car": 0.35
+          }
+        },
+        "van_as_car": true,
+        "nms_iou": 0.5,
+        "vehicle_nms": 0.7,
+        "track": {
+          "min_length": 1,
+          "vote": false,
+          "camera_motion": true,
+          "fuse_score": false,
+          "match_thresh": 0.95,
+          "track_buffer": 15
+        },
+        "large_frames": {
+          "min_width": 2560,
+          "sources": {
+            "aerial-1280": {
+              "person": 0.45,
+              "truck": 0.3,
+              "bus": 0.75,
+              "motorcycle": 0.4
+            },
+            "aerial-1280-tiled": {
+              "car": 0.65
+            },
+            "yolo11m-1280": {
+              "person": 0.15,
+              "car": 0.35
+            }
+          }
+        }
+      },
+      "baseline_config": {
+        "sources": {
+          "yolo11m-1280": {
+            "person": 0.25,
+            "car": 0.25,
+            "truck": 0.25,
+            "bus": 0.25,
+            "motorcycle": 0.25
+          }
+        },
+        "van_as_car": false,
+        "nms_iou": 1.01,
+        "track": {
+          "pipeline_default": true,
+          "min_length": 1,
+          "vote": false
+        }
+      },
+      "camera_motion_samples": {
+        "unknown": 1,
+        "hovering": 17,
+        "moving": 28
+      }
+    },
+    "scenario_start": "2026-01-06T18:05:00+05:30",
+    "summary": "Across 9 seconds of recorded drone video, the agent recorded up to 30 people, 19 cars, 5 trucks and 4 motorcycles in a single frame and raised 1 alert (crowd gathering).",
+    "coverage": {
+      "indexed_frames": 275,
+      "analyzed_frames": 46,
+      "frames_with_objects": 46,
+      "duration_ms": 9133,
+      "start": "00:00",
+      "end": "00:09"
+    },
+    "telemetry": {
+      "source": "simulated battery/altitude; motion estimated from video",
+      "samples": 46,
+      "battery_start": 76.0,
+      "battery_min": 75.7,
+      "battery_end": 75.7,
+      "altitude_max": 25.0,
+      "route": [
+        "arterial road at sunset"
+      ],
+      "camera_motion": {
+        "unknown": 1,
+        "hovering": 17,
+        "moving": 28
+      },
+      "camera_motion_changes": [
+        "start of sequence",
+        "hovering",
+        "moving backward 22% of frame/s, descending or approaching (+3% scale/s)",
+        "hovering",
+        "yawing counter-clockwise 0.7 deg/s",
+        "moving left 1% of frame/s, climbing or receding (-2% scale/s), yawing counter-clockwise 0.6 deg/s",
+        "moving left 1% of frame/s",
+        "moving left 2% of frame/s, climbing or receding (-2% scale/s)",
+        "yawing counter-clockwise 1.2 deg/s",
+        "yawing counter-clockwise 0.7 deg/s",
+        "yawing counter-clockwise 0.6 deg/s",
+        "climbing or receding (-1% scale/s)"
+      ]
+    },
+    "rules": [
+      {
+        "type": "possible_loitering",
+        "severity": "high",
+        "condition": "Person observed in one zone for at least 600 s during 22:00-06:00, with no sighting gap above 2 s.",
+        "recommendation": "Review the linked frames, dispatch a guard or issue a two-way audio warning, and keep the drone on station."
+      },
+      {
+        "type": "low_battery",
+        "severity": "high",
+        "condition": "Simulated battery at or below 20%.",
+        "recommendation": "Return the drone to its dock and hand coverage to fixed cameras until it is recharged."
+      },
+      {
+        "type": "crowd_gathering",
+        "severity": "medium",
+        "condition": "25 or more people detected in one frame; re-arms after the count falls below 80% of that.",
+        "recommendation": "Check whether the gathering is expected (event, shift change); if not, notify security and keep the drone observing the area."
+      }
+    ],
+    "entity_total": 466,
+    "entities": [
+      {
+        "entity_id": 1,
+        "label": "Car E1",
+        "object_type": "car",
+        "observations": 32,
+        "visits": 1,
+        "first_seen_ms": 0,
+        "last_seen_ms": 6200,
+        "first_seen": "00:00",
+        "last_seen": "00:06",
+        "zones": [],
+        "activities": [
+          "moving left",
+          "moving up-frame",
+          "moving right",
+          "stationary"
+        ]
+      },
+      {
+        "entity_id": 2,
+        "label": "Car E2",
+        "object_type": "car",
+        "observations": 10,
+        "visits": 1,
+        "first_seen_ms": 0,
+        "last_seen_ms": 1800,
+        "first_seen": "00:00",
+        "last_seen": "00:01",
+        "zones": [],
+        "activities": [
+          "moving down-frame"
+        ]
+      },
+      {
+        "entity_id": 3,
+        "label": "Car E3",
+        "object_type": "car",
+        "observations": 25,
+        "visits": 1,
+        "first_seen_ms": 0,
+        "last_seen_ms": 4800,
+        "first_seen": "00:00",
+        "last_seen": "00:04",
+        "zones": [],
+        "activities": [
+          "moving up-frame",
+          "stationary"
+        ]
+      },
+      {
+        "entity_id": 4,
+        "label": "Truck E4",
+        "object_type": "car",
+        "observations": 31,
+        "visits": 1,
+        "first_seen_ms": 0,
+        "last_seen_ms": 6400,
+        "first_seen": "00:00",
+        "last_seen": "00:06",
+        "zones": [],
+        "activities": [
+          "moving up-frame",
+          "stationary",
+          "moving right"
+        ]
+      },
+      {
+        "entity_id": 5,
+        "label": "Car E5",
+        "object_type": "car",
+        "observations": 46,
+        "visits": 1,
+        "first_seen_ms": 0,
+        "last_seen_ms": 9000,
+        "first_seen": "00:00",
+        "last_seen": "00:09",
+        "zones": [],
+        "activities": [
+          "moving down-frame",
+          "stationary"
+        ]
+      },
+      {
+        "entity_id": 6,
+        "label": "Person E6",
+        "object_type": "person",
+        "observations": 44,
+        "visits": 1,
+        "first_seen_ms": 0,
+        "last_seen_ms": 9000,
+        "first_seen": "00:00",
+        "last_seen": "00:09",
+        "zones": [],
+        "activities": [
+          "stationary",
+          "moving right",
+          "moving up-frame",
+          "moving left"
+        ]
+      },
+      {
+        "entity_id": 7,
+        "label": "Car E7",
+        "object_type": "car",
+        "observations": 46,
+        "visits": 1,
+        "first_seen_ms": 0,
+        "last_seen_ms": 9000,
+        "first_seen": "00:00",
+        "last_seen": "00:09",
+        "zones": [],
+        "activities": [
+          "moving left",
+          "moving down-frame",
+          "stationary"
+        ]
+      },
+      {
+        "entity_id": 8,
+        "label": "Car E8",
+        "object_type": "car",
+        "observations": 19,
+        "visits": 1,
+        "first_seen_ms": 0,
+        "last_seen_ms": 7200,
+        "first_seen": "00:00",
+        "last_seen": "00:07",
+        "zones": [],
+        "activities": [
+          "moving left",
+          "moving down-frame",
+          "moving right"
+        ]
+      },
+      {
+        "entity_id": 9,
+        "label": "Car E9",
+        "object_type": "car",
+        "observations": 45,
+        "visits": 1,
+        "first_seen_ms": 0,
+        "last_seen_ms": 9000,
+        "first_seen": "00:00",
+        "last_seen": "00:09",
+        "zones": [],
+        "activities": [
+          "stationary"
+        ]
+      },
+      {
+        "entity_id": 10,
+        "label": "Person E10",
+        "object_type": "person",
+        "observations": 24,
+        "visits": 1,
+        "first_seen_ms": 0,
+        "last_seen_ms": 4600,
+        "first_seen": "00:00",
+        "last_seen": "00:04",
+        "zones": [],
+        "activities": [
+          "stationary",
+          "moving right",
+          "moving left"
+        ]
+      },
+      {
+        "entity_id": 11,
+        "label": "Person E11",
+        "object_type": "person",
+        "observations": 16,
+        "visits": 1,
+        "first_seen_ms": 0,
+        "last_seen_ms": 3000,
+        "first_seen": "00:00",
+        "last_seen": "00:03",
+        "zones": [],
+        "activities": [
+          "stationary",
+          "moving left",
+          "moving down-frame"
+        ]
+      },
+      {
+        "entity_id": 12,
+        "label": "Car E12",
+        "object_type": "car",
+        "observations": 25,
+        "visits": 1,
+        "first_seen_ms": 0,
+        "last_seen_ms": 4800,
+        "first_seen": "00:00",
+        "last_seen": "00:04",
+        "zones": [],
+        "activities": [
+          "stationary",
+          "moving right",
+          "moving left"
+        ]
+      },
+      {
+        "entity_id": 13,
+        "label": "Person E13",
+        "object_type": "person",
+        "observations": 3,
+        "visits": 1,
+        "first_seen_ms": 0,
+        "last_seen_ms": 400,
+        "first_seen": "00:00",
+        "last_seen": "00:00",
+        "zones": [],
+        "activities": [
+          "moving down-frame"
+        ]
+      },
+      {
+        "entity_id": 14,
+        "label": "Person E14",
+        "object_type": "motorcycle",
+        "observations": 41,
+        "visits": 1,
+        "first_seen_ms": 0,
+        "last_seen_ms": 9000,
+        "first_seen": "00:00",
+        "last_seen": "00:09",
+        "zones": [],
+        "activities": [
+          "moving left",
+          "moving down-frame",
+          "stationary"
+        ]
+      },
+      {
+        "entity_id": 15,
+        "label": "Person E15",
+        "object_type": "person",
+        "observations": 15,
+        "visits": 1,
+        "first_seen_ms": 0,
+        "last_seen_ms": 2800,
+        "first_seen": "00:00",
+        "last_seen": "00:02",
+        "zones": [],
+        "activities": [
+          "stationary",
+          "moving left",
+          "moving down-frame"
+        ]
+      },
+      {
+        "entity_id": 16,
+        "label": "Truck E16",
+        "object_type": "truck",
+        "observations": 24,
+        "visits": 1,
+        "first_seen_ms": 0,
+        "last_seen_ms": 5400,
+        "first_seen": "00:00",
+        "last_seen": "00:05",
+        "zones": [],
+        "activities": [
+          "stationary"
+        ]
+      },
+      {
+        "entity_id": 17,
+        "label": "Truck E17",
+        "object_type": "truck",
+        "observations": 15,
+        "visits": 1,
+        "first_seen_ms": 0,
+        "last_seen_ms": 4600,
+        "first_seen": "00:00",
+        "last_seen": "00:04",
+        "zones": [],
+        "activities": [
+          "stationary",
+          "moving right",
+          "moving up-frame"
+        ]
+      },
+      {
+        "entity_id": 18,
+        "label": "Car E18",
+        "object_type": "car",
+        "observations": 12,
+        "visits": 1,
+        "first_seen_ms": 0,
+        "last_seen_ms": 2200,
+        "first_seen": "00:00",
+        "last_seen": "00:02",
+        "zones": [],
+        "activities": [
+          "moving left"
+        ]
+      },
+      {
+        "entity_id": 19,
+        "label": "Truck E19",
+        "object_type": "car",
+        "observations": 14,
+        "visits": 1,
+        "first_seen_ms": 0,
+        "last_seen_ms": 3200,
+        "first_seen": "00:00",
+        "last_seen": "00:03",
+        "zones": [],
+        "activities": [
+          "stationary"
+        ]
+      },
+      {
+        "entity_id": 20,
+        "label": "Car E20",
+        "object_type": "car",
+        "observations": 39,
+        "visits": 1,
+        "first_seen_ms": 0,
+        "last_seen_ms": 9000,
+        "first_seen": "00:00",
+        "last_seen": "00:09",
+        "zones": [],
+        "activities": [
+          "stationary"
+        ]
+      },
+      {
+        "entity_id": 21,
+        "label": "Car E21",
+        "object_type": "car",
+        "observations": 14,
+        "visits": 1,
+        "first_seen_ms": 0,
+        "last_seen_ms": 5800,
+        "first_seen": "00:00",
+        "last_seen": "00:05",
+        "zones": [],
+        "activities": [
+          "stationary",
+          "moving down-frame",
+          "moving right"
+        ]
+      },
+      {
+        "entity_id": 22,
+        "label": "Person E22",
+        "object_type": "person",
+        "observations": 9,
+        "visits": 1,
+        "first_seen_ms": 0,
+        "last_seen_ms": 2400,
+        "first_seen": "00:00",
+        "last_seen": "00:02",
+        "zones": [],
+        "activities": [
+          "stationary"
+        ]
+      },
+      {
+        "entity_id": 23,
+        "label": "Person E23",
+        "object_type": "motorcycle",
+        "observations": 8,
+        "visits": 1,
+        "first_seen_ms": 0,
+        "last_seen_ms": 1400,
+        "first_seen": "00:00",
+        "last_seen": "00:01",
+        "zones": [],
+        "activities": [
+          "moving up-frame",
+          "stationary",
+          "moving left"
+        ]
+      },
+      {
+        "entity_id": 24,
+        "label": "Motorcycle E24",
+        "object_type": "motorcycle",
+        "observations": 1,
+        "visits": 1,
+        "first_seen_ms": 0,
+        "last_seen_ms": 0,
+        "first_seen": "00:00",
+        "last_seen": "00:00",
+        "zones": [],
+        "activities": []
+      },
+      {
+        "entity_id": 25,
+        "label": "Truck E25",
+        "object_type": "car",
+        "observations": 7,
+        "visits": 1,
+        "first_seen_ms": 0,
+        "last_seen_ms": 1600,
+        "first_seen": "00:00",
+        "last_seen": "00:01",
+        "zones": [],
+        "activities": [
+          "stationary",
+          "moving up-frame"
+        ]
+      },
+      {
+        "entity_id": 26,
+        "label": "Person E26",
+        "object_type": "person",
+        "observations": 18,
+        "visits": 1,
+        "first_seen_ms": 0,
+        "last_seen_ms": 5000,
+        "first_seen": "00:00",
+        "last_seen": "00:05",
+        "zones": [],
+        "activities": [
+          "stationary",
+          "moving right"
+        ]
+      },
+      {
+        "entity_id": 27,
+        "label": "Person E27",
+        "object_type": "person",
+        "observations": 5,
+        "visits": 1,
+        "first_seen_ms": 0,
+        "last_seen_ms": 800,
+        "first_seen": "00:00",
+        "last_seen": "00:00",
+        "zones": [],
+        "activities": [
+          "stationary"
+        ]
+      },
+      {
+        "entity_id": 28,
+        "label": "Car E28",
+        "object_type": "car",
+        "observations": 46,
+        "visits": 1,
+        "first_seen_ms": 0,
+        "last_seen_ms": 9000,
+        "first_seen": "00:00",
+        "last_seen": "00:09",
+        "zones": [],
+        "activities": [
+          "stationary",
+          "moving down-frame"
+        ]
+      },
+      {
+        "entity_id": 29,
+        "label": "Motorcycle E29",
+        "object_type": "motorcycle",
+        "observations": 11,
+        "visits": 1,
+        "first_seen_ms": 0,
+        "last_seen_ms": 4200,
+        "first_seen": "00:00",
+        "last_seen": "00:04",
+        "zones": [],
+        "activities": [
+          "stationary"
+        ]
+      },
+      {
+        "entity_id": 30,
+        "label": "Car E30",
+        "object_type": "car",
+        "observations": 21,
+        "visits": 1,
+        "first_seen_ms": 0,
+        "last_seen_ms": 5400,
+        "first_seen": "00:00",
+        "last_seen": "00:05",
+        "zones": [],
+        "activities": [
+          "stationary"
+        ]
+      },
+      {
+        "entity_id": 31,
+        "label": "Car E31",
+        "object_type": "car",
+        "observations": 1,
+        "visits": 1,
+        "first_seen_ms": 0,
+        "last_seen_ms": 0,
+        "first_seen": "00:00",
+        "last_seen": "00:00",
+        "zones": [],
+        "activities": []
+      },
+      {
+        "entity_id": 32,
+        "label": "Person E32",
+        "object_type": "person",
+        "observations": 1,
+        "visits": 1,
+        "first_seen_ms": 0,
+        "last_seen_ms": 0,
+        "first_seen": "00:00",
+        "last_seen": "00:00",
+        "zones": [],
+        "activities": []
+      },
+      {
+        "entity_id": 33,
+        "label": "Car E33",
+        "object_type": "car",
+        "observations": 22,
+        "visits": 1,
+        "first_seen_ms": 0,
+        "last_seen_ms": 4600,
+        "first_seen": "00:00",
+        "last_seen": "00:04",
+        "zones": [],
+        "activities": [
+          "stationary",
+          "moving right"
+        ]
+      },
+      {
+        "entity_id": 34,
+        "label": "Motorcycle E34",
+        "object_type": "motorcycle",
+        "observations": 11,
+        "visits": 1,
+        "first_seen_ms": 0,
+        "last_seen_ms": 9000,
+        "first_seen": "00:00",
+        "last_seen": "00:09",
+        "zones": [],
+        "activities": [
+          "stationary"
+        ]
+      },
+      {
+        "entity_id": 35,
+        "label": "Person E35",
+        "object_type": "person",
+        "observations": 12,
+        "visits": 1,
+        "first_seen_ms": 0,
+        "last_seen_ms": 2400,
+        "first_seen": "00:00",
+        "last_seen": "00:02",
+        "zones": [],
+        "activities": [
+          "stationary"
+        ]
+      },
+      {
+        "entity_id": 36,
+        "label": "Car E36",
+        "object_type": "car",
+        "observations": 3,
+        "visits": 1,
+        "first_seen_ms": 0,
+        "last_seen_ms": 1400,
+        "first_seen": "00:00",
+        "last_seen": "00:01",
+        "zones": [],
+        "activities": []
+      },
+      {
+        "entity_id": 37,
+        "label": "Person E37",
+        "object_type": "person",
+        "observations": 14,
+        "visits": 1,
+        "first_seen_ms": 0,
+        "last_seen_ms": 3800,
+        "first_seen": "00:00",
+        "last_seen": "00:03",
+        "zones": [],
+        "activities": [
+          "stationary",
+          "moving right"
+        ]
+      },
+      {
+        "entity_id": 38,
+        "label": "Car E38",
+        "object_type": "car",
+        "observations": 2,
+        "visits": 1,
+        "first_seen_ms": 0,
+        "last_seen_ms": 600,
+        "first_seen": "00:00",
+        "last_seen": "00:00",
+        "zones": [],
+        "activities": []
+      },
+      {
+        "entity_id": 39,
+        "label": "Person E39",
+        "object_type": "person",
+        "observations": 17,
+        "visits": 1,
+        "first_seen_ms": 0,
+        "last_seen_ms": 4400,
+        "first_seen": "00:00",
+        "last_seen": "00:04",
+        "zones": [],
+        "activities": [
+          "moving up-frame",
+          "moving right",
+          "moving down-frame",
+          "stationary"
+        ]
+      },
+      {
+        "entity_id": 40,
+        "label": "Person E40",
+        "object_type": "person",
+        "observations": 38,
+        "visits": 1,
+        "first_seen_ms": 0,
+        "last_seen_ms": 8600,
+        "first_seen": "00:00",
+        "last_seen": "00:08",
+        "zones": [],
+        "activities": [
+          "moving down-frame",
+          "stationary",
+          "moving up-frame"
+        ]
+      },
+      {
+        "entity_id": 41,
+        "label": "Person E41",
+        "object_type": "person",
+        "observations": 1,
+        "visits": 1,
+        "first_seen_ms": 0,
+        "last_seen_ms": 0,
+        "first_seen": "00:00",
+        "last_seen": "00:00",
+        "zones": [],
+        "activities": []
+      },
+      {
+        "entity_id": 42,
+        "label": "Person E42",
+        "object_type": "person",
+        "observations": 45,
+        "visits": 1,
+        "first_seen_ms": 0,
+        "last_seen_ms": 9000,
+        "first_seen": "00:00",
+        "last_seen": "00:09",
+        "zones": [],
+        "activities": [
+          "stationary",
+          "moving left",
+          "moving down-frame"
+        ]
+      },
+      {
+        "entity_id": 43,
+        "label": "Person E43",
+        "object_type": "person",
+        "observations": 44,
+        "visits": 1,
+        "first_seen_ms": 0,
+        "last_seen_ms": 9000,
+        "first_seen": "00:00",
+        "last_seen": "00:09",
+        "zones": [],
+        "activities": [
+          "stationary",
+          "moving down-frame",
+          "moving left"
+        ]
+      },
+      {
+        "entity_id": 44,
+        "label": "Person E44",
+        "object_type": "person",
+        "observations": 1,
+        "visits": 1,
+        "first_seen_ms": 0,
+        "last_seen_ms": 0,
+        "first_seen": "00:00",
+        "last_seen": "00:00",
+        "zones": [],
+        "activities": []
+      },
+      {
+        "entity_id": 45,
+        "label": "Person E45",
+        "object_type": "person",
+        "observations": 2,
+        "visits": 1,
+        "first_seen_ms": 0,
+        "last_seen_ms": 200,
+        "first_seen": "00:00",
+        "last_seen": "00:00",
+        "zones": [],
+        "activities": [
+          "stationary"
+        ]
+      },
+      {
+        "entity_id": 46,
+        "label": "Person E46",
+        "object_type": "person",
+        "observations": 12,
+        "visits": 1,
+        "first_seen_ms": 0,
+        "last_seen_ms": 4600,
+        "first_seen": "00:00",
+        "last_seen": "00:04",
+        "zones": [],
+        "activities": [
+          "stationary",
+          "moving down-frame",
+          "moving right"
+        ]
+      },
+      {
+        "entity_id": 47,
+        "label": "Person E47",
+        "object_type": "person",
+        "observations": 21,
+        "visits": 1,
+        "first_seen_ms": 0,
+        "last_seen_ms": 8400,
+        "first_seen": "00:00",
+        "last_seen": "00:08",
+        "zones": [],
+        "activities": [
+          "stationary",
+          "moving right",
+          "moving down-frame"
+        ]
+      },
+      {
+        "entity_id": 48,
+        "label": "Car E48",
+        "object_type": "car",
+        "observations": 1,
+        "visits": 1,
+        "first_seen_ms": 200,
+        "last_seen_ms": 200,
+        "first_seen": "00:00",
+        "last_seen": "00:00",
+        "zones": [],
+        "activities": []
+      },
+      {
+        "entity_id": 49,
+        "label": "Person E49",
+        "object_type": "person",
+        "observations": 1,
+        "visits": 1,
+        "first_seen_ms": 200,
+        "last_seen_ms": 200,
+        "first_seen": "00:00",
+        "last_seen": "00:00",
+        "zones": [],
+        "activities": []
+      },
+      {
+        "entity_id": 50,
+        "label": "Person E50",
+        "object_type": "person",
+        "observations": 14,
+        "visits": 1,
+        "first_seen_ms": 200,
+        "last_seen_ms": 4600,
+        "first_seen": "00:00",
+        "last_seen": "00:04",
+        "zones": [],
+        "activities": [
+          "stationary",
+          "moving down-frame"
+        ]
+      },
+      {
+        "entity_id": 51,
+        "label": "Person E51",
+        "object_type": "person",
+        "observations": 1,
+        "visits": 1,
+        "first_seen_ms": 200,
+        "last_seen_ms": 200,
+        "first_seen": "00:00",
+        "last_seen": "00:00",
+        "zones": [],
+        "activities": []
+      },
+      {
+        "entity_id": 52,
+        "label": "Person E52",
+        "object_type": "person",
+        "observations": 1,
+        "visits": 1,
+        "first_seen_ms": 200,
+        "last_seen_ms": 200,
+        "first_seen": "00:00",
+        "last_seen": "00:00",
+        "zones": [],
+        "activities": []
+      },
+      {
+        "entity_id": 53,
+        "label": "Person E53",
+        "object_type": "person",
+        "observations": 30,
+        "visits": 1,
+        "first_seen_ms": 200,
+        "last_seen_ms": 9000,
+        "first_seen": "00:00",
+        "last_seen": "00:09",
+        "zones": [],
+        "activities": [
+          "stationary",
+          "moving down-frame",
+          "moving up-frame"
+        ]
+      },
+      {
+        "entity_id": 54,
+        "label": "Person E54",
+        "object_type": "person",
+        "observations": 1,
+        "visits": 1,
+        "first_seen_ms": 400,
+        "last_seen_ms": 400,
+        "first_seen": "00:00",
+        "last_seen": "00:00",
+        "zones": [],
+        "activities": []
+      },
+      {
+        "entity_id": 55,
+        "label": "Motorcycle E55",
+        "object_type": "motorcycle",
+        "observations": 1,
+        "visits": 1,
+        "first_seen_ms": 400,
+        "last_seen_ms": 400,
+        "first_seen": "00:00",
+        "last_seen": "00:00",
+        "zones": [],
+        "activities": []
+      },
+      {
+        "entity_id": 56,
+        "label": "Person E56",
+        "object_type": "person",
+        "observations": 1,
+        "visits": 1,
+        "first_seen_ms": 400,
+        "last_seen_ms": 400,
+        "first_seen": "00:00",
+        "last_seen": "00:00",
+        "zones": [],
+        "activities": []
+      },
+      {
+        "entity_id": 57,
+        "label": "Person E57",
+        "object_type": "person",
+        "observations": 18,
+        "visits": 1,
+        "first_seen_ms": 400,
+        "last_seen_ms": 4000,
+        "first_seen": "00:00",
+        "last_seen": "00:04",
+        "zones": [],
+        "activities": [
+          "stationary",
+          "moving up-frame",
+          "moving down-frame"
+        ]
+      },
+      {
+        "entity_id": 58,
+        "label": "Person E58",
+        "object_type": "person",
+        "observations": 1,
+        "visits": 1,
+        "first_seen_ms": 400,
+        "last_seen_ms": 400,
+        "first_seen": "00:00",
+        "last_seen": "00:00",
+        "zones": [],
+        "activities": []
+      },
+      {
+        "entity_id": 59,
+        "label": "Person E59",
+        "object_type": "person",
+        "observations": 1,
+        "visits": 1,
+        "first_seen_ms": 400,
+        "last_seen_ms": 400,
+        "first_seen": "00:00",
+        "last_seen": "00:00",
+        "zones": [],
+        "activities": []
+      },
+      {
+        "entity_id": 60,
+        "label": "Person E60",
+        "object_type": "person",
+        "observations": 1,
+        "visits": 1,
+        "first_seen_ms": 600,
+        "last_seen_ms": 600,
+        "first_seen": "00:00",
+        "last_seen": "00:00",
+        "zones": [],
+        "activities": []
+      },
+      {
+        "entity_id": 61,
+        "label": "Motorcycle E61",
+        "object_type": "motorcycle",
+        "observations": 1,
+        "visits": 1,
+        "first_seen_ms": 600,
+        "last_seen_ms": 600,
+        "first_seen": "00:00",
+        "last_seen": "00:00",
+        "zones": [],
+        "activities": []
+      },
+      {
+        "entity_id": 62,
+        "label": "Person E62",
+        "object_type": "person",
+        "observations": 1,
+        "visits": 1,
+        "first_seen_ms": 600,
+        "last_seen_ms": 600,
+        "first_seen": "00:00",
+        "last_seen": "00:00",
+        "zones": [],
+        "activities": []
+      },
+      {
+        "entity_id": 63,
+        "label": "Motorcycle E63",
+        "object_type": "motorcycle",
+        "observations": 16,
+        "visits": 1,
+        "first_seen_ms": 600,
+        "last_seen_ms": 4000,
+        "first_seen": "00:00",
+        "last_seen": "00:04",
+        "zones": [],
+        "activities": [
+          "moving up-frame",
+          "stationary"
+        ]
+      },
+      {
+        "entity_id": 64,
+        "label": "Truck E64",
+        "object_type": "truck",
+        "observations": 1,
+        "visits": 1,
+        "first_seen_ms": 600,
+        "last_seen_ms": 600,
+        "first_seen": "00:00",
+        "last_seen": "00:00",
+        "zones": [],
+        "activities": []
+      },
+      {
+        "entity_id": 65,
+        "label": "Person E65",
+        "object_type": "person",
+        "observations": 1,
+        "visits": 1,
+        "first_seen_ms": 600,
+        "last_seen_ms": 600,
+        "first_seen": "00:00",
+        "last_seen": "00:00",
+        "zones": [],
+        "activities": []
+      },
+      {
+        "entity_id": 66,
+        "label": "Person E66",
+        "object_type": "person",
+        "observations": 1,
+        "visits": 1,
+        "first_seen_ms": 600,
+        "last_seen_ms": 600,
+        "first_seen": "00:00",
+        "last_seen": "00:00",
+        "zones": [],
+        "activities": []
+      },
+      {
+        "entity_id": 67,
+        "label": "Person E67",
+        "object_type": "person",
+        "observations": 1,
+        "visits": 1,
+        "first_seen_ms": 800,
+        "last_seen_ms": 800,
+        "first_seen": "00:00",
+        "last_seen": "00:00",
+        "zones": [],
+        "activities": []
+      },
+      {
+        "entity_id": 68,
+        "label": "Person E68",
+        "object_type": "person",
+        "observations": 1,
+        "visits": 1,
+        "first_seen_ms": 800,
+        "last_seen_ms": 800,
+        "first_seen": "00:00",
+        "last_seen": "00:00",
+        "zones": [],
+        "activities": []
+      },
+      {
+        "entity_id": 69,
+        "label": "Motorcycle E69",
+        "object_type": "motorcycle",
+        "observations": 1,
+        "visits": 1,
+        "first_seen_ms": 800,
+        "last_seen_ms": 800,
+        "first_seen": "00:00",
+        "last_seen": "00:00",
+        "zones": [],
+        "activities": []
+      },
+      {
+        "entity_id": 70,
+        "label": "Person E70",
+        "object_type": "person",
+        "observations": 10,
+        "visits": 1,
+        "first_seen_ms": 800,
+        "last_seen_ms": 3000,
+        "first_seen": "00:00",
+        "last_seen": "00:03",
+        "zones": [],
+        "activities": [
+          "stationary",
+          "moving left"
+        ]
+      },
+      {
+        "entity_id": 71,
+        "label": "Person E71",
+        "object_type": "person",
+        "observations": 1,
+        "visits": 1,
+        "first_seen_ms": 800,
+        "last_seen_ms": 800,
+        "first_seen": "00:00",
+        "last_seen": "00:00",
+        "zones": [],
+        "activities": []
+      },
+      {
+        "entity_id": 72,
+        "label": "Person E72",
+        "object_type": "person",
+        "observations": 10,
+        "visits": 1,
+        "first_seen_ms": 800,
+        "last_seen_ms": 4000,
+        "first_seen": "00:00",
+        "last_seen": "00:04",
+        "zones": [],
+        "activities": [
+          "stationary",
+          "moving right"
+        ]
+      },
+      {
+        "entity_id": 73,
+        "label": "Motorcycle E73",
+        "object_type": "motorcycle",
+        "observations": 1,
+        "visits": 1,
+        "first_seen_ms": 1000,
+        "last_seen_ms": 1000,
+        "first_seen": "00:01",
+        "last_seen": "00:01",
+        "zones": [],
+        "activities": []
+      },
+      {
+        "entity_id": 74,
+        "label": "Person E74",
+        "object_type": "person",
+        "observations": 1,
+        "visits": 1,
+        "first_seen_ms": 1000,
+        "last_seen_ms": 1000,
+        "first_seen": "00:01",
+        "last_seen": "00:01",
+        "zones": [],
+        "activities": []
+      },
+      {
+        "entity_id": 75,
+        "label": "Person E75",
+        "object_type": "person",
+        "observations": 15,
+        "visits": 1,
+        "first_seen_ms": 1000,
+        "last_seen_ms": 4000,
+        "first_seen": "00:01",
+        "last_seen": "00:04",
+        "zones": [],
+        "activities": [
+          "stationary",
+          "moving right"
+        ]
+      },
+      {
+        "entity_id": 76,
+        "label": "Person E76",
+        "object_type": "person",
+        "observations": 1,
+        "visits": 1,
+        "first_seen_ms": 1000,
+        "last_seen_ms": 1000,
+        "first_seen": "00:01",
+        "last_seen": "00:01",
+        "zones": [],
+        "activities": []
+      },
+      {
+        "entity_id": 77,
+        "label": "Motorcycle E77",
+        "object_type": "motorcycle",
+        "observations": 1,
+        "visits": 1,
+        "first_seen_ms": 1200,
+        "last_seen_ms": 1200,
+        "first_seen": "00:01",
+        "last_seen": "00:01",
+        "zones": [],
+        "activities": []
+      },
+      {
+        "entity_id": 78,
+        "label": "Car E78",
+        "object_type": "car",
+        "observations": 40,
+        "visits": 1,
+        "first_seen_ms": 1200,
+        "last_seen_ms": 9000,
+        "first_seen": "00:01",
+        "last_seen": "00:09",
+        "zones": [],
+        "activities": [
+          "stationary",
+          "moving left",
+          "moving down-frame"
+        ]
+      },
+      {
+        "entity_id": 79,
+        "label": "Person E79",
+        "object_type": "person",
+        "observations": 1,
+        "visits": 1,
+        "first_seen_ms": 1200,
+        "last_seen_ms": 1200,
+        "first_seen": "00:01",
+        "last_seen": "00:01",
+        "zones": [],
+        "activities": []
+      },
+      {
+        "entity_id": 80,
+        "label": "Person E80",
+        "object_type": "person",
+        "observations": 1,
+        "visits": 1,
+        "first_seen_ms": 1200,
+        "last_seen_ms": 1200,
+        "first_seen": "00:01",
+        "last_seen": "00:01",
+        "zones": [],
+        "activities": []
+      },
+      {
+        "entity_id": 81,
+        "label": "Motorcycle E81",
+        "object_type": "motorcycle",
+        "observations": 1,
+        "visits": 1,
+        "first_seen_ms": 1200,
+        "last_seen_ms": 1200,
+        "first_seen": "00:01",
+        "last_seen": "00:01",
+        "zones": [],
+        "activities": []
+      },
+      {
+        "entity_id": 82,
+        "label": "Person E82",
+        "object_type": "person",
+        "observations": 1,
+        "visits": 1,
+        "first_seen_ms": 1200,
+        "last_seen_ms": 1200,
+        "first_seen": "00:01",
+        "last_seen": "00:01",
+        "zones": [],
+        "activities": []
+      },
+      {
+        "entity_id": 83,
+        "label": "Person E83",
+        "object_type": "person",
+        "observations": 2,
+        "visits": 1,
+        "first_seen_ms": 1200,
+        "last_seen_ms": 1400,
+        "first_seen": "00:01",
+        "last_seen": "00:01",
+        "zones": [],
+        "activities": [
+          "stationary"
+        ]
+      },
+      {
+        "entity_id": 84,
+        "label": "Car E84",
+        "object_type": "car",
+        "observations": 1,
+        "visits": 1,
+        "first_seen_ms": 1400,
+        "last_seen_ms": 1400,
+        "first_seen": "00:01",
+        "last_seen": "00:01",
+        "zones": [],
+        "activities": []
+      },
+      {
+        "entity_id": 85,
+        "label": "Person E85",
+        "object_type": "person",
+        "observations": 1,
+        "visits": 1,
+        "first_seen_ms": 1400,
+        "last_seen_ms": 1400,
+        "first_seen": "00:01",
+        "last_seen": "00:01",
+        "zones": [],
+        "activities": []
+      },
+      {
+        "entity_id": 86,
+        "label": "Motorcycle E86",
+        "object_type": "motorcycle",
+        "observations": 1,
+        "visits": 1,
+        "first_seen_ms": 1400,
+        "last_seen_ms": 1400,
+        "first_seen": "00:01",
+        "last_seen": "00:01",
+        "zones": [],
+        "activities": []
+      },
+      {
+        "entity_id": 87,
+        "label": "Person E87",
+        "object_type": "person",
+        "observations": 1,
+        "visits": 1,
+        "first_seen_ms": 1400,
+        "last_seen_ms": 1400,
+        "first_seen": "00:01",
+        "last_seen": "00:01",
+        "zones": [],
+        "activities": []
+      },
+      {
+        "entity_id": 88,
+        "label": "Person E88",
+        "object_type": "person",
+        "observations": 1,
+        "visits": 1,
+        "first_seen_ms": 1400,
+        "last_seen_ms": 1400,
+        "first_seen": "00:01",
+        "last_seen": "00:01",
+        "zones": [],
+        "activities": []
+      },
+      {
+        "entity_id": 89,
+        "label": "Motorcycle E89",
+        "object_type": "motorcycle",
+        "observations": 1,
+        "visits": 1,
+        "first_seen_ms": 1400,
+        "last_seen_ms": 1400,
+        "first_seen": "00:01",
+        "last_seen": "00:01",
+        "zones": [],
+        "activities": []
+      },
+      {
+        "entity_id": 90,
+        "label": "Car E90",
+        "object_type": "car",
+        "observations": 5,
+        "visits": 1,
+        "first_seen_ms": 1400,
+        "last_seen_ms": 2800,
+        "first_seen": "00:01",
+        "last_seen": "00:02",
+        "zones": [],
+        "activities": [
+          "stationary"
+        ]
+      },
+      {
+        "entity_id": 91,
+        "label": "Person E91",
+        "object_type": "person",
+        "observations": 6,
+        "visits": 1,
+        "first_seen_ms": 1400,
+        "last_seen_ms": 4000,
+        "first_seen": "00:01",
+        "last_seen": "00:04",
+        "zones": [],
+        "activities": [
+          "stationary"
+        ]
+      },
+      {
+        "entity_id": 92,
+        "label": "Person E92",
+        "object_type": "person",
+        "observations": 1,
+        "visits": 1,
+        "first_seen_ms": 1400,
+        "last_seen_ms": 1400,
+        "first_seen": "00:01",
+        "last_seen": "00:01",
+        "zones": [],
+        "activities": []
+      },
+      {
+        "entity_id": 93,
+        "label": "Person E93",
+        "object_type": "person",
+        "observations": 1,
+        "visits": 1,
+        "first_seen_ms": 1400,
+        "last_seen_ms": 1400,
+        "first_seen": "00:01",
+        "last_seen": "00:01",
+        "zones": [],
+        "activities": []
+      },
+      {
+        "entity_id": 94,
+        "label": "Car E94",
+        "object_type": "car",
+        "observations": 1,
+        "visits": 1,
+        "first_seen_ms": 1600,
+        "last_seen_ms": 1600,
+        "first_seen": "00:01",
+        "last_seen": "00:01",
+        "zones": [],
+        "activities": []
+      },
+      {
+        "entity_id": 95,
+        "label": "Car E95",
+        "object_type": "car",
+        "observations": 1,
+        "visits": 1,
+        "first_seen_ms": 1600,
+        "last_seen_ms": 1600,
+        "first_seen": "00:01",
+        "last_seen": "00:01",
+        "zones": [],
+        "activities": []
+      },
+      {
+        "entity_id": 96,
+        "label": "Person E96",
+        "object_type": "person",
+        "observations": 1,
+        "visits": 1,
+        "first_seen_ms": 1600,
+        "last_seen_ms": 1600,
+        "first_seen": "00:01",
+        "last_seen": "00:01",
+        "zones": [],
+        "activities": []
+      },
+      {
+        "entity_id": 97,
+        "label": "Motorcycle E97",
+        "object_type": "motorcycle",
+        "observations": 1,
+        "visits": 1,
+        "first_seen_ms": 1600,
+        "last_seen_ms": 1600,
+        "first_seen": "00:01",
+        "last_seen": "00:01",
+        "zones": [],
+        "activities": []
+      },
+      {
+        "entity_id": 98,
+        "label": "Person E98",
+        "object_type": "person",
+        "observations": 1,
+        "visits": 1,
+        "first_seen_ms": 1600,
+        "last_seen_ms": 1600,
+        "first_seen": "00:01",
+        "last_seen": "00:01",
+        "zones": [],
+        "activities": []
+      },
+      {
+        "entity_id": 99,
+        "label": "Person E99",
+        "object_type": "person",
+        "observations": 1,
+        "visits": 1,
+        "first_seen_ms": 1600,
+        "last_seen_ms": 1600,
+        "first_seen": "00:01",
+        "last_seen": "00:01",
+        "zones": [],
+        "activities": []
+      },
+      {
+        "entity_id": 100,
+        "label": "Person E100",
+        "object_type": "person",
+        "observations": 1,
+        "visits": 1,
+        "first_seen_ms": 1600,
+        "last_seen_ms": 1600,
+        "first_seen": "00:01",
+        "last_seen": "00:01",
+        "zones": [],
+        "activities": []
+      }
+    ],
+    "zones": [],
+    "events_by_type": {
+      "first_sighting": 466,
+      "activity": 66
+    },
+    "logs": [
+      {
+        "event_type": "first_sighting",
+        "message": "Car E1 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 1,
+        "frame_number": 0,
+        "timestamp_ms": 0,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Car E2 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 2,
+        "frame_number": 0,
+        "timestamp_ms": 0,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Car E3 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 3,
+        "frame_number": 0,
+        "timestamp_ms": 0,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Truck E4 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 4,
+        "frame_number": 0,
+        "timestamp_ms": 0,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Car E5 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 5,
+        "frame_number": 0,
+        "timestamp_ms": 0,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E6 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 6,
+        "frame_number": 0,
+        "timestamp_ms": 0,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Car E7 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 7,
+        "frame_number": 0,
+        "timestamp_ms": 0,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Car E8 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 8,
+        "frame_number": 0,
+        "timestamp_ms": 0,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Car E9 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 9,
+        "frame_number": 0,
+        "timestamp_ms": 0,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E10 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 10,
+        "frame_number": 0,
+        "timestamp_ms": 0,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E11 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 11,
+        "frame_number": 0,
+        "timestamp_ms": 0,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Car E12 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 12,
+        "frame_number": 0,
+        "timestamp_ms": 0,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E13 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 13,
+        "frame_number": 0,
+        "timestamp_ms": 0,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E14 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 14,
+        "frame_number": 0,
+        "timestamp_ms": 0,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E15 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 15,
+        "frame_number": 0,
+        "timestamp_ms": 0,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Truck E16 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 16,
+        "frame_number": 0,
+        "timestamp_ms": 0,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Truck E17 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 17,
+        "frame_number": 0,
+        "timestamp_ms": 0,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Car E18 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 18,
+        "frame_number": 0,
+        "timestamp_ms": 0,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Truck E19 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 19,
+        "frame_number": 0,
+        "timestamp_ms": 0,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Car E20 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 20,
+        "frame_number": 0,
+        "timestamp_ms": 0,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Car E21 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 21,
+        "frame_number": 0,
+        "timestamp_ms": 0,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E22 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 22,
+        "frame_number": 0,
+        "timestamp_ms": 0,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E23 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 23,
+        "frame_number": 0,
+        "timestamp_ms": 0,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Motorcycle E24 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 24,
+        "frame_number": 0,
+        "timestamp_ms": 0,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Truck E25 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 25,
+        "frame_number": 0,
+        "timestamp_ms": 0,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E26 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 26,
+        "frame_number": 0,
+        "timestamp_ms": 0,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E27 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 27,
+        "frame_number": 0,
+        "timestamp_ms": 0,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Car E28 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 28,
+        "frame_number": 0,
+        "timestamp_ms": 0,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Motorcycle E29 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 29,
+        "frame_number": 0,
+        "timestamp_ms": 0,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Car E30 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 30,
+        "frame_number": 0,
+        "timestamp_ms": 0,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Car E31 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 31,
+        "frame_number": 0,
+        "timestamp_ms": 0,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E32 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 32,
+        "frame_number": 0,
+        "timestamp_ms": 0,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Car E33 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 33,
+        "frame_number": 0,
+        "timestamp_ms": 0,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Motorcycle E34 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 34,
+        "frame_number": 0,
+        "timestamp_ms": 0,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E35 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 35,
+        "frame_number": 0,
+        "timestamp_ms": 0,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Car E36 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 36,
+        "frame_number": 0,
+        "timestamp_ms": 0,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E37 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 37,
+        "frame_number": 0,
+        "timestamp_ms": 0,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Car E38 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 38,
+        "frame_number": 0,
+        "timestamp_ms": 0,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E39 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 39,
+        "frame_number": 0,
+        "timestamp_ms": 0,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E40 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 40,
+        "frame_number": 0,
+        "timestamp_ms": 0,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E41 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 41,
+        "frame_number": 0,
+        "timestamp_ms": 0,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E42 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 42,
+        "frame_number": 0,
+        "timestamp_ms": 0,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E43 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 43,
+        "frame_number": 0,
+        "timestamp_ms": 0,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E44 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 44,
+        "frame_number": 0,
+        "timestamp_ms": 0,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E45 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 45,
+        "frame_number": 0,
+        "timestamp_ms": 0,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E46 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 46,
+        "frame_number": 0,
+        "timestamp_ms": 0,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E47 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 47,
+        "frame_number": 0,
+        "timestamp_ms": 0,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Car E48 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 48,
+        "frame_number": 6,
+        "timestamp_ms": 200,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E49 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 49,
+        "frame_number": 6,
+        "timestamp_ms": 200,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E50 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 50,
+        "frame_number": 6,
+        "timestamp_ms": 200,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E51 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 51,
+        "frame_number": 6,
+        "timestamp_ms": 200,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E52 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 52,
+        "frame_number": 6,
+        "timestamp_ms": 200,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E53 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 53,
+        "frame_number": 6,
+        "timestamp_ms": 200,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E54 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 54,
+        "frame_number": 12,
+        "timestamp_ms": 400,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Motorcycle E55 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 55,
+        "frame_number": 12,
+        "timestamp_ms": 400,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E56 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 56,
+        "frame_number": 12,
+        "timestamp_ms": 400,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E57 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 57,
+        "frame_number": 12,
+        "timestamp_ms": 400,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E58 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 58,
+        "frame_number": 12,
+        "timestamp_ms": 400,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E59 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 59,
+        "frame_number": 12,
+        "timestamp_ms": 400,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E60 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 60,
+        "frame_number": 18,
+        "timestamp_ms": 600,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Motorcycle E61 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 61,
+        "frame_number": 18,
+        "timestamp_ms": 600,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E62 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 62,
+        "frame_number": 18,
+        "timestamp_ms": 600,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Motorcycle E63 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 63,
+        "frame_number": 18,
+        "timestamp_ms": 600,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Truck E64 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 64,
+        "frame_number": 18,
+        "timestamp_ms": 600,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E65 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 65,
+        "frame_number": 18,
+        "timestamp_ms": 600,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E66 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 66,
+        "frame_number": 18,
+        "timestamp_ms": 600,
+        "time": "00:00"
+      },
+      {
+        "event_type": "activity",
+        "message": "Car E7 moving down-frame, 00:00.",
+        "zone": null,
+        "entity_id": 7,
+        "frame_number": 24,
+        "timestamp_ms": 800,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E67 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 67,
+        "frame_number": 24,
+        "timestamp_ms": 800,
+        "time": "00:00"
+      },
+      {
+        "event_type": "activity",
+        "message": "Person E11 started moving left, 00:00.",
+        "zone": null,
+        "entity_id": 11,
+        "frame_number": 24,
+        "timestamp_ms": 800,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E68 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 68,
+        "frame_number": 24,
+        "timestamp_ms": 800,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Motorcycle E69 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 69,
+        "frame_number": 24,
+        "timestamp_ms": 800,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E70 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 70,
+        "frame_number": 24,
+        "timestamp_ms": 800,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E71 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 71,
+        "frame_number": 24,
+        "timestamp_ms": 800,
+        "time": "00:00"
+      },
+      {
+        "event_type": "activity",
+        "message": "Truck E25 started moving up-frame, 00:00.",
+        "zone": null,
+        "entity_id": 25,
+        "frame_number": 24,
+        "timestamp_ms": 800,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E72 entered view, 00:00.",
+        "zone": null,
+        "entity_id": 72,
+        "frame_number": 24,
+        "timestamp_ms": 800,
+        "time": "00:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Motorcycle E73 entered view, 00:01.",
+        "zone": null,
+        "entity_id": 73,
+        "frame_number": 30,
+        "timestamp_ms": 1000,
+        "time": "00:01"
+      },
+      {
+        "event_type": "activity",
+        "message": "Car E28 started moving down-frame, 00:01.",
+        "zone": null,
+        "entity_id": 28,
+        "frame_number": 30,
+        "timestamp_ms": 1000,
+        "time": "00:01"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E74 entered view, 00:01.",
+        "zone": null,
+        "entity_id": 74,
+        "frame_number": 30,
+        "timestamp_ms": 1000,
+        "time": "00:01"
+      },
+      {
+        "event_type": "activity",
+        "message": "Motorcycle E14 moving down-frame, 00:01.",
+        "zone": null,
+        "entity_id": 14,
+        "frame_number": 30,
+        "timestamp_ms": 1000,
+        "time": "00:01"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E75 entered view, 00:01.",
+        "zone": null,
+        "entity_id": 75,
+        "frame_number": 30,
+        "timestamp_ms": 1000,
+        "time": "00:01"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E76 entered view, 00:01.",
+        "zone": null,
+        "entity_id": 76,
+        "frame_number": 30,
+        "timestamp_ms": 1000,
+        "time": "00:01"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Motorcycle E77 entered view, 00:01.",
+        "zone": null,
+        "entity_id": 77,
+        "frame_number": 36,
+        "timestamp_ms": 1200,
+        "time": "00:01"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Car E78 entered view, 00:01.",
+        "zone": null,
+        "entity_id": 78,
+        "frame_number": 36,
+        "timestamp_ms": 1200,
+        "time": "00:01"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E79 entered view, 00:01.",
+        "zone": null,
+        "entity_id": 79,
+        "frame_number": 36,
+        "timestamp_ms": 1200,
+        "time": "00:01"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E80 entered view, 00:01.",
+        "zone": null,
+        "entity_id": 80,
+        "frame_number": 36,
+        "timestamp_ms": 1200,
+        "time": "00:01"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Motorcycle E81 entered view, 00:01.",
+        "zone": null,
+        "entity_id": 81,
+        "frame_number": 36,
+        "timestamp_ms": 1200,
+        "time": "00:01"
+      },
+      {
+        "event_type": "activity",
+        "message": "Person E40 stopped, 00:01.",
+        "zone": null,
+        "entity_id": 40,
+        "frame_number": 36,
+        "timestamp_ms": 1200,
+        "time": "00:01"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E82 entered view, 00:01.",
+        "zone": null,
+        "entity_id": 82,
+        "frame_number": 36,
+        "timestamp_ms": 1200,
+        "time": "00:01"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E83 entered view, 00:01.",
+        "zone": null,
+        "entity_id": 83,
+        "frame_number": 36,
+        "timestamp_ms": 1200,
+        "time": "00:01"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Car E84 entered view, 00:01.",
+        "zone": null,
+        "entity_id": 84,
+        "frame_number": 42,
+        "timestamp_ms": 1400,
+        "time": "00:01"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E85 entered view, 00:01.",
+        "zone": null,
+        "entity_id": 85,
+        "frame_number": 42,
+        "timestamp_ms": 1400,
+        "time": "00:01"
+      },
+      {
+        "event_type": "activity",
+        "message": "Car E28 stopped, 00:01.",
+        "zone": null,
+        "entity_id": 28,
+        "frame_number": 42,
+        "timestamp_ms": 1400,
+        "time": "00:01"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Motorcycle E86 entered view, 00:01.",
+        "zone": null,
+        "entity_id": 86,
+        "frame_number": 42,
+        "timestamp_ms": 1400,
+        "time": "00:01"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E87 entered view, 00:01.",
+        "zone": null,
+        "entity_id": 87,
+        "frame_number": 42,
+        "timestamp_ms": 1400,
+        "time": "00:01"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E88 entered view, 00:01.",
+        "zone": null,
+        "entity_id": 88,
+        "frame_number": 42,
+        "timestamp_ms": 1400,
+        "time": "00:01"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Motorcycle E89 entered view, 00:01.",
+        "zone": null,
+        "entity_id": 89,
+        "frame_number": 42,
+        "timestamp_ms": 1400,
+        "time": "00:01"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Car E90 entered view, 00:01.",
+        "zone": null,
+        "entity_id": 90,
+        "frame_number": 42,
+        "timestamp_ms": 1400,
+        "time": "00:01"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E91 entered view, 00:01.",
+        "zone": null,
+        "entity_id": 91,
+        "frame_number": 42,
+        "timestamp_ms": 1400,
+        "time": "00:01"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E92 entered view, 00:01.",
+        "zone": null,
+        "entity_id": 92,
+        "frame_number": 42,
+        "timestamp_ms": 1400,
+        "time": "00:01"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E93 entered view, 00:01.",
+        "zone": null,
+        "entity_id": 93,
+        "frame_number": 42,
+        "timestamp_ms": 1400,
+        "time": "00:01"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Car E94 entered view, 00:01.",
+        "zone": null,
+        "entity_id": 94,
+        "frame_number": 48,
+        "timestamp_ms": 1600,
+        "time": "00:01"
+      },
+      {
+        "event_type": "activity",
+        "message": "Car E1 moving up-frame, 00:01.",
+        "zone": null,
+        "entity_id": 1,
+        "frame_number": 48,
+        "timestamp_ms": 1600,
+        "time": "00:01"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Car E95 entered view, 00:01.",
+        "zone": null,
+        "entity_id": 95,
+        "frame_number": 48,
+        "timestamp_ms": 1600,
+        "time": "00:01"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E96 entered view, 00:01.",
+        "zone": null,
+        "entity_id": 96,
+        "frame_number": 48,
+        "timestamp_ms": 1600,
+        "time": "00:01"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Motorcycle E97 entered view, 00:01.",
+        "zone": null,
+        "entity_id": 97,
+        "frame_number": 48,
+        "timestamp_ms": 1600,
+        "time": "00:01"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E98 entered view, 00:01.",
+        "zone": null,
+        "entity_id": 98,
+        "frame_number": 48,
+        "timestamp_ms": 1600,
+        "time": "00:01"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E99 entered view, 00:01.",
+        "zone": null,
+        "entity_id": 99,
+        "frame_number": 48,
+        "timestamp_ms": 1600,
+        "time": "00:01"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E100 entered view, 00:01.",
+        "zone": null,
+        "entity_id": 100,
+        "frame_number": 48,
+        "timestamp_ms": 1600,
+        "time": "00:01"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Car E101 entered view, 00:01.",
+        "zone": null,
+        "entity_id": 101,
+        "frame_number": 54,
+        "timestamp_ms": 1800,
+        "time": "00:01"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Car E102 entered view, 00:01.",
+        "zone": null,
+        "entity_id": 102,
+        "frame_number": 54,
+        "timestamp_ms": 1800,
+        "time": "00:01"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E103 entered view, 00:01.",
+        "zone": null,
+        "entity_id": 103,
+        "frame_number": 54,
+        "timestamp_ms": 1800,
+        "time": "00:01"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E104 entered view, 00:01.",
+        "zone": null,
+        "entity_id": 104,
+        "frame_number": 54,
+        "timestamp_ms": 1800,
+        "time": "00:01"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E105 entered view, 00:01.",
+        "zone": null,
+        "entity_id": 105,
+        "frame_number": 54,
+        "timestamp_ms": 1800,
+        "time": "00:01"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Motorcycle E106 entered view, 00:01.",
+        "zone": null,
+        "entity_id": 106,
+        "frame_number": 54,
+        "timestamp_ms": 1800,
+        "time": "00:01"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E107 entered view, 00:01.",
+        "zone": null,
+        "entity_id": 107,
+        "frame_number": 54,
+        "timestamp_ms": 1800,
+        "time": "00:01"
+      },
+      {
+        "event_type": "activity",
+        "message": "Person E14 stopped, 00:01.",
+        "zone": null,
+        "entity_id": 14,
+        "frame_number": 54,
+        "timestamp_ms": 1800,
+        "time": "00:01"
+      },
+      {
+        "event_type": "activity",
+        "message": "Car E5 stopped, 00:02.",
+        "zone": null,
+        "entity_id": 5,
+        "frame_number": 60,
+        "timestamp_ms": 2000,
+        "time": "00:02"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Car E108 entered view, 00:02.",
+        "zone": null,
+        "entity_id": 108,
+        "frame_number": 60,
+        "timestamp_ms": 2000,
+        "time": "00:02"
+      },
+      {
+        "event_type": "activity",
+        "message": "Truck E4 stopped, 00:02.",
+        "zone": null,
+        "entity_id": 4,
+        "frame_number": 60,
+        "timestamp_ms": 2000,
+        "time": "00:02"
+      },
+      {
+        "event_type": "activity",
+        "message": "Car E28 started moving down-frame, 00:02.",
+        "zone": null,
+        "entity_id": 28,
+        "frame_number": 60,
+        "timestamp_ms": 2000,
+        "time": "00:02"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E109 entered view, 00:02.",
+        "zone": null,
+        "entity_id": 109,
+        "frame_number": 60,
+        "timestamp_ms": 2000,
+        "time": "00:02"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E110 entered view, 00:02.",
+        "zone": null,
+        "entity_id": 110,
+        "frame_number": 60,
+        "timestamp_ms": 2000,
+        "time": "00:02"
+      },
+      {
+        "event_type": "activity",
+        "message": "Person E63 stopped, 00:02.",
+        "zone": null,
+        "entity_id": 63,
+        "frame_number": 60,
+        "timestamp_ms": 2000,
+        "time": "00:02"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Motorcycle E111 entered view, 00:02.",
+        "zone": null,
+        "entity_id": 111,
+        "frame_number": 60,
+        "timestamp_ms": 2000,
+        "time": "00:02"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Car E112 entered view, 00:02.",
+        "zone": null,
+        "entity_id": 112,
+        "frame_number": 60,
+        "timestamp_ms": 2000,
+        "time": "00:02"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E113 entered view, 00:02.",
+        "zone": null,
+        "entity_id": 113,
+        "frame_number": 60,
+        "timestamp_ms": 2000,
+        "time": "00:02"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E114 entered view, 00:02.",
+        "zone": null,
+        "entity_id": 114,
+        "frame_number": 60,
+        "timestamp_ms": 2000,
+        "time": "00:02"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E115 entered view, 00:02.",
+        "zone": null,
+        "entity_id": 115,
+        "frame_number": 60,
+        "timestamp_ms": 2000,
+        "time": "00:02"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Car E116 entered view, 00:02.",
+        "zone": null,
+        "entity_id": 116,
+        "frame_number": 66,
+        "timestamp_ms": 2200,
+        "time": "00:02"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E117 entered view, 00:02.",
+        "zone": null,
+        "entity_id": 117,
+        "frame_number": 66,
+        "timestamp_ms": 2200,
+        "time": "00:02"
+      },
+      {
+        "event_type": "activity",
+        "message": "Person E75 started moving right, 00:02.",
+        "zone": null,
+        "entity_id": 75,
+        "frame_number": 66,
+        "timestamp_ms": 2200,
+        "time": "00:02"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E118 entered view, 00:02.",
+        "zone": null,
+        "entity_id": 118,
+        "frame_number": 66,
+        "timestamp_ms": 2200,
+        "time": "00:02"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Motorcycle E119 entered view, 00:02.",
+        "zone": null,
+        "entity_id": 119,
+        "frame_number": 66,
+        "timestamp_ms": 2200,
+        "time": "00:02"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E120 entered view, 00:02.",
+        "zone": null,
+        "entity_id": 120,
+        "frame_number": 66,
+        "timestamp_ms": 2200,
+        "time": "00:02"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E121 entered view, 00:02.",
+        "zone": null,
+        "entity_id": 121,
+        "frame_number": 66,
+        "timestamp_ms": 2200,
+        "time": "00:02"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Motorcycle E122 entered view, 00:02.",
+        "zone": null,
+        "entity_id": 122,
+        "frame_number": 66,
+        "timestamp_ms": 2200,
+        "time": "00:02"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E123 entered view, 00:02.",
+        "zone": null,
+        "entity_id": 123,
+        "frame_number": 66,
+        "timestamp_ms": 2200,
+        "time": "00:02"
+      },
+      {
+        "event_type": "activity",
+        "message": "Person E14 started moving down-frame, 00:02.",
+        "zone": null,
+        "entity_id": 14,
+        "frame_number": 66,
+        "timestamp_ms": 2200,
+        "time": "00:02"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E124 entered view, 00:02.",
+        "zone": null,
+        "entity_id": 124,
+        "frame_number": 66,
+        "timestamp_ms": 2200,
+        "time": "00:02"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E125 entered view, 00:02.",
+        "zone": null,
+        "entity_id": 125,
+        "frame_number": 66,
+        "timestamp_ms": 2200,
+        "time": "00:02"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Car E126 entered view, 00:02.",
+        "zone": null,
+        "entity_id": 126,
+        "frame_number": 72,
+        "timestamp_ms": 2400,
+        "time": "00:02"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E127 entered view, 00:02.",
+        "zone": null,
+        "entity_id": 127,
+        "frame_number": 72,
+        "timestamp_ms": 2400,
+        "time": "00:02"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E128 entered view, 00:02.",
+        "zone": null,
+        "entity_id": 128,
+        "frame_number": 72,
+        "timestamp_ms": 2400,
+        "time": "00:02"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E129 entered view, 00:02.",
+        "zone": null,
+        "entity_id": 129,
+        "frame_number": 72,
+        "timestamp_ms": 2400,
+        "time": "00:02"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E130 entered view, 00:02.",
+        "zone": null,
+        "entity_id": 130,
+        "frame_number": 72,
+        "timestamp_ms": 2400,
+        "time": "00:02"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E131 entered view, 00:02.",
+        "zone": null,
+        "entity_id": 131,
+        "frame_number": 72,
+        "timestamp_ms": 2400,
+        "time": "00:02"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E132 entered view, 00:02.",
+        "zone": null,
+        "entity_id": 132,
+        "frame_number": 72,
+        "timestamp_ms": 2400,
+        "time": "00:02"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Car E133 entered view, 00:02.",
+        "zone": null,
+        "entity_id": 133,
+        "frame_number": 78,
+        "timestamp_ms": 2600,
+        "time": "00:02"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E134 entered view, 00:02.",
+        "zone": null,
+        "entity_id": 134,
+        "frame_number": 78,
+        "timestamp_ms": 2600,
+        "time": "00:02"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Car E135 entered view, 00:02.",
+        "zone": null,
+        "entity_id": 135,
+        "frame_number": 78,
+        "timestamp_ms": 2600,
+        "time": "00:02"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E136 entered view, 00:02.",
+        "zone": null,
+        "entity_id": 136,
+        "frame_number": 78,
+        "timestamp_ms": 2600,
+        "time": "00:02"
+      },
+      {
+        "event_type": "activity",
+        "message": "Person E57 started moving down-frame, 00:02.",
+        "zone": null,
+        "entity_id": 57,
+        "frame_number": 78,
+        "timestamp_ms": 2600,
+        "time": "00:02"
+      },
+      {
+        "event_type": "activity",
+        "message": "Person E75 stopped, 00:02.",
+        "zone": null,
+        "entity_id": 75,
+        "frame_number": 78,
+        "timestamp_ms": 2600,
+        "time": "00:02"
+      },
+      {
+        "event_type": "activity",
+        "message": "Person E10 started moving right, 00:02.",
+        "zone": null,
+        "entity_id": 10,
+        "frame_number": 78,
+        "timestamp_ms": 2600,
+        "time": "00:02"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E137 entered view, 00:02.",
+        "zone": null,
+        "entity_id": 137,
+        "frame_number": 78,
+        "timestamp_ms": 2600,
+        "time": "00:02"
+      },
+      {
+        "event_type": "activity",
+        "message": "Person E14 stopped, 00:02.",
+        "zone": null,
+        "entity_id": 14,
+        "frame_number": 78,
+        "timestamp_ms": 2600,
+        "time": "00:02"
+      },
+      {
+        "event_type": "activity",
+        "message": "Person E37 started moving right, 00:02.",
+        "zone": null,
+        "entity_id": 37,
+        "frame_number": 78,
+        "timestamp_ms": 2600,
+        "time": "00:02"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E138 entered view, 00:02.",
+        "zone": null,
+        "entity_id": 138,
+        "frame_number": 78,
+        "timestamp_ms": 2600,
+        "time": "00:02"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E139 entered view, 00:02.",
+        "zone": null,
+        "entity_id": 139,
+        "frame_number": 78,
+        "timestamp_ms": 2600,
+        "time": "00:02"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E140 entered view, 00:02.",
+        "zone": null,
+        "entity_id": 140,
+        "frame_number": 78,
+        "timestamp_ms": 2600,
+        "time": "00:02"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E141 entered view, 00:02.",
+        "zone": null,
+        "entity_id": 141,
+        "frame_number": 78,
+        "timestamp_ms": 2600,
+        "time": "00:02"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E142 entered view, 00:02.",
+        "zone": null,
+        "entity_id": 142,
+        "frame_number": 78,
+        "timestamp_ms": 2600,
+        "time": "00:02"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E143 entered view, 00:02.",
+        "zone": null,
+        "entity_id": 143,
+        "frame_number": 78,
+        "timestamp_ms": 2600,
+        "time": "00:02"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E144 entered view, 00:02.",
+        "zone": null,
+        "entity_id": 144,
+        "frame_number": 78,
+        "timestamp_ms": 2600,
+        "time": "00:02"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E145 entered view, 00:02.",
+        "zone": null,
+        "entity_id": 145,
+        "frame_number": 84,
+        "timestamp_ms": 2800,
+        "time": "00:02"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Car E146 entered view, 00:02.",
+        "zone": null,
+        "entity_id": 146,
+        "frame_number": 84,
+        "timestamp_ms": 2800,
+        "time": "00:02"
+      },
+      {
+        "event_type": "activity",
+        "message": "Car E78 started moving down-frame, 00:02.",
+        "zone": null,
+        "entity_id": 78,
+        "frame_number": 84,
+        "timestamp_ms": 2800,
+        "time": "00:02"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E147 entered view, 00:02.",
+        "zone": null,
+        "entity_id": 147,
+        "frame_number": 84,
+        "timestamp_ms": 2800,
+        "time": "00:02"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E148 entered view, 00:02.",
+        "zone": null,
+        "entity_id": 148,
+        "frame_number": 84,
+        "timestamp_ms": 2800,
+        "time": "00:02"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E149 entered view, 00:02.",
+        "zone": null,
+        "entity_id": 149,
+        "frame_number": 84,
+        "timestamp_ms": 2800,
+        "time": "00:02"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E150 entered view, 00:02.",
+        "zone": null,
+        "entity_id": 150,
+        "frame_number": 84,
+        "timestamp_ms": 2800,
+        "time": "00:02"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E151 entered view, 00:02.",
+        "zone": null,
+        "entity_id": 151,
+        "frame_number": 84,
+        "timestamp_ms": 2800,
+        "time": "00:02"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E152 entered view, 00:02.",
+        "zone": null,
+        "entity_id": 152,
+        "frame_number": 84,
+        "timestamp_ms": 2800,
+        "time": "00:02"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E153 entered view, 00:02.",
+        "zone": null,
+        "entity_id": 153,
+        "frame_number": 84,
+        "timestamp_ms": 2800,
+        "time": "00:02"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E154 entered view, 00:02.",
+        "zone": null,
+        "entity_id": 154,
+        "frame_number": 84,
+        "timestamp_ms": 2800,
+        "time": "00:02"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E155 entered view, 00:03.",
+        "zone": null,
+        "entity_id": 155,
+        "frame_number": 90,
+        "timestamp_ms": 3000,
+        "time": "00:03"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E156 entered view, 00:03.",
+        "zone": null,
+        "entity_id": 156,
+        "frame_number": 90,
+        "timestamp_ms": 3000,
+        "time": "00:03"
+      },
+      {
+        "event_type": "activity",
+        "message": "Person E39 stopped, 00:03.",
+        "zone": null,
+        "entity_id": 39,
+        "frame_number": 90,
+        "timestamp_ms": 3000,
+        "time": "00:03"
+      },
+      {
+        "event_type": "activity",
+        "message": "Person E57 stopped, 00:03.",
+        "zone": null,
+        "entity_id": 57,
+        "frame_number": 90,
+        "timestamp_ms": 3000,
+        "time": "00:03"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E157 entered view, 00:03.",
+        "zone": null,
+        "entity_id": 157,
+        "frame_number": 90,
+        "timestamp_ms": 3000,
+        "time": "00:03"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E158 entered view, 00:03.",
+        "zone": null,
+        "entity_id": 158,
+        "frame_number": 90,
+        "timestamp_ms": 3000,
+        "time": "00:03"
+      },
+      {
+        "event_type": "activity",
+        "message": "Person E11 stopped, 00:03.",
+        "zone": null,
+        "entity_id": 11,
+        "frame_number": 90,
+        "timestamp_ms": 3000,
+        "time": "00:03"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E159 entered view, 00:03.",
+        "zone": null,
+        "entity_id": 159,
+        "frame_number": 90,
+        "timestamp_ms": 3000,
+        "time": "00:03"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E160 entered view, 00:03.",
+        "zone": null,
+        "entity_id": 160,
+        "frame_number": 90,
+        "timestamp_ms": 3000,
+        "time": "00:03"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E161 entered view, 00:03.",
+        "zone": null,
+        "entity_id": 161,
+        "frame_number": 90,
+        "timestamp_ms": 3000,
+        "time": "00:03"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E162 entered view, 00:03.",
+        "zone": null,
+        "entity_id": 162,
+        "frame_number": 90,
+        "timestamp_ms": 3000,
+        "time": "00:03"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E163 entered view, 00:03.",
+        "zone": null,
+        "entity_id": 163,
+        "frame_number": 90,
+        "timestamp_ms": 3000,
+        "time": "00:03"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E164 entered view, 00:03.",
+        "zone": null,
+        "entity_id": 164,
+        "frame_number": 90,
+        "timestamp_ms": 3000,
+        "time": "00:03"
+      },
+      {
+        "event_type": "activity",
+        "message": "Car E7 stopped, 00:03.",
+        "zone": null,
+        "entity_id": 7,
+        "frame_number": 96,
+        "timestamp_ms": 3200,
+        "time": "00:03"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Truck E165 entered view, 00:03.",
+        "zone": null,
+        "entity_id": 165,
+        "frame_number": 96,
+        "timestamp_ms": 3200,
+        "time": "00:03"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E166 entered view, 00:03.",
+        "zone": null,
+        "entity_id": 166,
+        "frame_number": 96,
+        "timestamp_ms": 3200,
+        "time": "00:03"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E167 entered view, 00:03.",
+        "zone": null,
+        "entity_id": 167,
+        "frame_number": 96,
+        "timestamp_ms": 3200,
+        "time": "00:03"
+      },
+      {
+        "event_type": "activity",
+        "message": "Truck E4 started moving up-frame, 00:03.",
+        "zone": null,
+        "entity_id": 4,
+        "frame_number": 96,
+        "timestamp_ms": 3200,
+        "time": "00:03"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E168 entered view, 00:03.",
+        "zone": null,
+        "entity_id": 168,
+        "frame_number": 96,
+        "timestamp_ms": 3200,
+        "time": "00:03"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Motorcycle E169 entered view, 00:03.",
+        "zone": null,
+        "entity_id": 169,
+        "frame_number": 96,
+        "timestamp_ms": 3200,
+        "time": "00:03"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E170 entered view, 00:03.",
+        "zone": null,
+        "entity_id": 170,
+        "frame_number": 96,
+        "timestamp_ms": 3200,
+        "time": "00:03"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E171 entered view, 00:03.",
+        "zone": null,
+        "entity_id": 171,
+        "frame_number": 96,
+        "timestamp_ms": 3200,
+        "time": "00:03"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E172 entered view, 00:03.",
+        "zone": null,
+        "entity_id": 172,
+        "frame_number": 96,
+        "timestamp_ms": 3200,
+        "time": "00:03"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Car E173 entered view, 00:03.",
+        "zone": null,
+        "entity_id": 173,
+        "frame_number": 96,
+        "timestamp_ms": 3200,
+        "time": "00:03"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person E174 entered view, 00:03.",
+        "zone": null,
+        "entity_id": 174,
+        "frame_number": 96,
+        "timestamp_ms": 3200,
+        "time": "00:03"
+      }
+    ],
+    "log_total": 532,
+    "alerts": [
+      {
+        "type": "crowd_gathering",
+        "severity": "medium",
+        "zone": null,
+        "entity_id": null,
+        "message": "25 people detected in view (threshold 25), 00:01.",
+        "frame_number": 42,
+        "timestamp_ms": 1400,
+        "time": "00:01",
+        "battery_percent": 76.0,
+        "recommendation": "Check whether the gathering is expected (event, shift change); if not, notify security and keep the drone observing the area.",
+        "evidence": [
+          {
+            "frame_number": 42,
+            "timestamp_ms": 1400,
+            "time": "00:01"
+          }
+        ]
+      }
+    ],
+    "alerts_by_severity": {
+      "medium": 1
+    },
+    "validation": null,
+    "limitations": [
+      "Every analyzed frame was checked box by box against the dataset's annotations; the accuracy shown is for this sequence only.",
+      "Entity IDs come from a tracker run at about 5 samples per second and can switch on crowded or fast scenes; counts are observations, not unique objects.",
+      "Camera motion is estimated from the video; battery, altitude and clock time are simulated."
+    ]
+  }
+}

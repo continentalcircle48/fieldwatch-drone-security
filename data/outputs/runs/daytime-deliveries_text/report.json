@@ -1,0 +1,356 @@
+{
+  "scenario": {
+    "title": "Routine daytime deliveries (negative control)",
+    "purpose": "A busy but normal day: a courier van visits three times, staff and contractors work on site, and a garbage truck collects bins. Checks that repeat visits are remembered and logged without raising a single false alarm.",
+    "expect_alerts": [],
+    "source": "daytime-deliveries.txt",
+    "rules": {
+      "night_start_hour": 22,
+      "night_end_hour": 6,
+      "loiter_seconds": 120,
+      "max_observation_gap_seconds": 150,
+      "low_battery_percent": 20,
+      "restricted_zones": [
+        "warehouse",
+        "server room",
+        "pool"
+      ],
+      "after_hours_vehicles": true,
+      "repeat_visit_threshold": 3
+    }
+  },
+  "note": "Simulated text frames and telemetry.",
+  "analysis": {
+    "run_id": "daytime-deliveries_text",
+    "kind": "text",
+    "title": "Routine daytime deliveries (negative control)",
+    "purpose": "A busy but normal day: a courier van visits three times, staff and contractors work on site, and a garbage truck collects bins. Checks that repeat visits are remembered and logged without raising a single false alarm.",
+    "scenario_start": "2026-01-05T08:55:00+05:30",
+    "summary": "Across 6.2 hours of simulated text patrol, the agent recorded White courier van, Courier, Gardener, Blue Ford F150 and raised no rule-based alerts.",
+    "coverage": {
+      "indexed_frames": 15,
+      "analyzed_frames": 15,
+      "frames_with_objects": 9,
+      "duration_ms": 22500000,
+      "start": "08:55",
+      "end": "15:10"
+    },
+    "telemetry": {
+      "source": "simulated text",
+      "samples": 15,
+      "battery_start": 100.0,
+      "battery_min": 87.0,
+      "battery_end": 92.0,
+      "altitude_max": 30.0,
+      "route": [
+        "dock",
+        "main gate",
+        "driveway",
+        "front door",
+        "driveway",
+        "dock",
+        "main gate",
+        "driveway",
+        "garden",
+        "garage",
+        "dock",
+        "main gate",
+        "driveway",
+        "main gate",
+        "dock"
+      ]
+    },
+    "rules": [
+      {
+        "type": "possible_loitering",
+        "severity": "high",
+        "condition": "Person observed in one zone for at least 120 s during 22:00-06:00, with no sighting gap above 150 s.",
+        "recommendation": "Review the linked frames, dispatch a guard or issue a two-way audio warning, and keep the drone on station."
+      },
+      {
+        "type": "low_battery",
+        "severity": "high",
+        "condition": "Simulated battery at or below 20%.",
+        "recommendation": "Return the drone to its dock and hand coverage to fixed cameras until it is recharged."
+      },
+      {
+        "type": "restricted_zone_entry",
+        "severity": "high",
+        "condition": "Person or vehicle observed in a restricted zone (warehouse, server room, pool) at any time.",
+        "recommendation": "Treat as a possible intrusion: verify the linked frames, notify on-site security per site policy, and keep the drone tracking the person."
+      },
+      {
+        "type": "after_hours_vehicle",
+        "severity": "medium",
+        "condition": "Vehicle observed during 22:00-06:00; raised once per vehicle.",
+        "recommendation": "Check the vehicle against expected staff or deliveries, capture a plate-readable frame if possible, and watch for repeat passes."
+      },
+      {
+        "type": "repeated_after_hours_visits",
+        "severity": "high",
+        "condition": "Vehicle counted on 3 or more separate visits during 22:00-06:00.",
+        "recommendation": "Possible reconnaissance: escalate to security, review every linked sighting, and increase patrol frequency at this entrance."
+      }
+    ],
+    "entity_total": 6,
+    "entities": [
+      {
+        "entity_id": 1,
+        "label": "White courier van",
+        "object_type": "car",
+        "observations": 5,
+        "visits": 3,
+        "first_seen_ms": 300000,
+        "last_seen_ms": 21900000,
+        "first_seen": "09:00",
+        "last_seen": "15:00",
+        "zones": [
+          "main gate",
+          "driveway"
+        ],
+        "activities": [
+          "entering",
+          "parked",
+          "arriving"
+        ]
+      },
+      {
+        "entity_id": 2,
+        "label": "Courier",
+        "object_type": "person",
+        "observations": 1,
+        "visits": 1,
+        "first_seen_ms": 480000,
+        "last_seen_ms": 480000,
+        "first_seen": "09:03",
+        "last_seen": "09:03",
+        "zones": [
+          "front door"
+        ],
+        "activities": [
+          "carrying parcel"
+        ]
+      },
+      {
+        "entity_id": 3,
+        "label": "Gardener",
+        "object_type": "person",
+        "observations": 1,
+        "visits": 1,
+        "first_seen_ms": 11700000,
+        "last_seen_ms": 11700000,
+        "first_seen": "12:10",
+        "last_seen": "12:10",
+        "zones": [
+          "garden"
+        ],
+        "activities": [
+          "trimming hedge"
+        ]
+      },
+      {
+        "entity_id": 4,
+        "label": "Blue Ford F150",
+        "object_type": "truck",
+        "observations": 1,
+        "visits": 1,
+        "first_seen_ms": 11820000,
+        "last_seen_ms": 11820000,
+        "first_seen": "12:12",
+        "last_seen": "12:12",
+        "zones": [
+          "garage"
+        ],
+        "activities": [
+          "parked"
+        ]
+      },
+      {
+        "entity_id": 5,
+        "label": "Resident",
+        "object_type": "person",
+        "observations": 1,
+        "visits": 1,
+        "first_seen_ms": 11820000,
+        "last_seen_ms": 11820000,
+        "first_seen": "12:12",
+        "last_seen": "12:12",
+        "zones": [
+          "garage"
+        ],
+        "activities": [
+          "unloading groceries"
+        ]
+      },
+      {
+        "entity_id": 6,
+        "label": "Garbage truck",
+        "object_type": "truck",
+        "observations": 2,
+        "visits": 1,
+        "first_seen_ms": 21900000,
+        "last_seen_ms": 22260000,
+        "first_seen": "15:00",
+        "last_seen": "15:06",
+        "zones": [
+          "main gate"
+        ],
+        "activities": [
+          "collecting bins",
+          "leaving"
+        ]
+      }
+    ],
+    "zones": [
+      {
+        "zone": "main gate",
+        "observations": 5,
+        "entities": 2,
+        "alerts": 0
+      },
+      {
+        "zone": "garage",
+        "observations": 2,
+        "entities": 2,
+        "alerts": 0
+      },
+      {
+        "zone": "driveway",
+        "observations": 2,
+        "entities": 1,
+        "alerts": 0
+      },
+      {
+        "zone": "garden",
+        "observations": 1,
+        "entities": 1,
+        "alerts": 0
+      },
+      {
+        "zone": "front door",
+        "observations": 1,
+        "entities": 1,
+        "alerts": 0
+      }
+    ],
+    "events_by_type": {
+      "first_sighting": 6,
+      "zone_entry": 4,
+      "seen_again": 1
+    },
+    "logs": [
+      {
+        "event_type": "first_sighting",
+        "message": "White courier van spotted entering at main gate, 09:00.",
+        "zone": "main gate",
+        "entity_id": 1,
+        "frame_number": 2,
+        "timestamp_ms": 300000,
+        "time": "09:00"
+      },
+      {
+        "event_type": "zone_entry",
+        "message": "White courier van moved to driveway, 09:02.",
+        "zone": "driveway",
+        "entity_id": 1,
+        "frame_number": 3,
+        "timestamp_ms": 420000,
+        "time": "09:02"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Courier spotted carrying parcel at front door, 09:03.",
+        "zone": "front door",
+        "entity_id": 2,
+        "frame_number": 4,
+        "timestamp_ms": 480000,
+        "time": "09:03"
+      },
+      {
+        "event_type": "zone_entry",
+        "message": "White courier van entered main gate again (visit 2), 11:40.",
+        "zone": "main gate",
+        "entity_id": 1,
+        "frame_number": 7,
+        "timestamp_ms": 9900000,
+        "time": "11:40"
+      },
+      {
+        "event_type": "zone_entry",
+        "message": "White courier van moved to driveway, 11:42.",
+        "zone": "driveway",
+        "entity_id": 1,
+        "frame_number": 8,
+        "timestamp_ms": 10020000,
+        "time": "11:42"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Gardener spotted trimming hedge at garden, 12:10.",
+        "zone": "garden",
+        "entity_id": 3,
+        "frame_number": 9,
+        "timestamp_ms": 11700000,
+        "time": "12:10"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Blue Ford F150 spotted at garage, 12:12.",
+        "zone": "garage",
+        "entity_id": 4,
+        "frame_number": 10,
+        "timestamp_ms": 11820000,
+        "time": "12:12"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Resident spotted unloading groceries at garage, 12:12.",
+        "zone": "garage",
+        "entity_id": 5,
+        "frame_number": 10,
+        "timestamp_ms": 11820000,
+        "time": "12:12"
+      },
+      {
+        "event_type": "zone_entry",
+        "message": "White courier van entered main gate again (visit 3), 15:00.",
+        "zone": "main gate",
+        "entity_id": 1,
+        "frame_number": 12,
+        "timestamp_ms": 21900000,
+        "time": "15:00"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Garbage truck spotted collecting bins at main gate, 15:00.",
+        "zone": "main gate",
+        "entity_id": 6,
+        "frame_number": 12,
+        "timestamp_ms": 21900000,
+        "time": "15:00"
+      },
+      {
+        "event_type": "seen_again",
+        "message": "Garbage truck seen again at main gate after 6 min unobserved (leaving), 15:06.",
+        "zone": "main gate",
+        "entity_id": 6,
+        "frame_number": 14,
+        "timestamp_ms": 22260000,
+        "time": "15:06"
+      }
+    ],
+    "log_total": 11,
+    "alerts": [],
+    "alerts_by_severity": {},
+    "validation": {
+      "checks": [],
+      "unexpected": [],
+      "passed": true
+    },
+    "limitations": [
+      "Frames and telemetry are simulated text, not camera or flight-controller data.",
+      "Object labels and activities are parsed from description wording; repeat visits match identical wording, not visual re-identification.",
+      "Frames are minutes apart, so dwell and absence are inferred only where the drone actually observed the zone."
+    ]
+  }
+}

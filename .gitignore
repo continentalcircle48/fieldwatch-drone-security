@@ -1,0 +1,38 @@
+# Python, Node and local environment
+.venv/
+__pycache__/
+*.py[cod]
+node_modules/
+frontend/dist/
+.env
+.env.*
+*.log
+
+# Model weights and raw datasets (downloaded or licensed separately)
+models/
+*.pt
+data/inputs/VisDrone*/
+
+# Videos: only the sources of the curated demo runs are committed
+data/inputs/videos/*
+!data/inputs/videos/47902-452168399_medium.mp4
+!data/inputs/videos/168811-839864556.mp4
+!data/inputs/videos/VisDrone-uav*_v-30fps.mp4
+
+# Runs: only the curated demo runs (listed in data/outputs/featured_runs.json) are committed
+data/outputs/runs/*
+!data/outputs/runs/*_text/
+!data/outputs/runs/VisDrone-uav*_verified/
+!data/outputs/runs/47902-452168399-medium_yolo11m_1280_c025/
+!data/outputs/runs/168811-839864556_yolo11m_1280_c025/
+data/outputs/runs/*/*
+!data/outputs/runs/*/analysis.db
+!data/outputs/runs/*/report.json
+!data/outputs/runs/*/annotated-h264.mp4
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Regenerable experiment outputs
+data/outputs/browser/
+data/outputs/benchmarks/visdrone-mot-cache/

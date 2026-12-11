@@ -1,0 +1,25 @@
+{
+  "video_id": "VisDrone-uav0000268-frames1-60_yolo11m_1280_c025",
+  "sequence": "uav0000268_05773_v",
+  "frame_count": 60,
+  "video_sha256": "ef57f8ebb20da9bc8b52abbcad6b2f68457a30c4cd9cd90ab0f4da98b9708911",
+  "annotation_sha256": "0ec45408deafc855d4d1e06cddff24c002e7423f27ca28dedd0becedff978ec7",
+  "matching_iou": 0.5,
+  "tracker_metrics": {
+    "num_frames": 60,
+    "num_objects": 507,
+    "num_matches": 141,
+    "num_misses": 366,
+    "num_false_positives": 1,
+    "num_switches": 0,
+    "num_fragmentations": 6,
+    "mostly_tracked": 2,
+    "mostly_lost": 7,
+    "precision": 0.9929577464788732,
+    "recall": 0.2781065088757396,
+    "idf1": 0.4345146379044684,
+    "ignored_predictions": 48
+  },
+  "untracked_detections_excluded": 0,
+  "note": "Diagnostic metrics using stored pipeline tracker IDs and mapped VisDrone source annotations, not official scores. The converted MP4 is lossy and FPS is assumed. The database does not bind source hashes at ingestion; this check validates the current files and mapping. Untracked detections and unscored categories are excluded; ignored-region policy matches the sequence diagnostic."
+}

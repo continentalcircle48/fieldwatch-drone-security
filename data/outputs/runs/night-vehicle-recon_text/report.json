@@ -1,0 +1,303 @@
+{
+  "scenario": {
+    "title": "Repeat night vehicle and a battery emergency",
+    "purpose": "The same sedan passes the main gate three times after midnight while the drone battery drains abnormally fast. Checks memory across the night (escalating a single after-hours sighting to a repeated-visit alert) and a safety alert that sends the drone home mid-incident.",
+    "expect_alerts": [
+      {
+        "type": "after_hours_vehicle",
+        "zone": "main gate"
+      },
+      {
+        "type": "repeated_after_hours_visits",
+        "zone": "main gate"
+      },
+      {
+        "type": "low_battery",
+        "zone": null
+      }
+    ],
+    "source": "night-vehicle-recon.txt",
+    "rules": {
+      "night_start_hour": 22,
+      "night_end_hour": 6,
+      "loiter_seconds": 120,
+      "max_observation_gap_seconds": 150,
+      "low_battery_percent": 20,
+      "restricted_zones": [
+        "warehouse",
+        "server room",
+        "pool"
+      ],
+      "after_hours_vehicles": true,
+      "repeat_visit_threshold": 3
+    }
+  },
+  "note": "Simulated text frames and telemetry.",
+  "analysis": {
+    "run_id": "night-vehicle-recon_text",
+    "kind": "text",
+    "title": "Repeat night vehicle and a battery emergency",
+    "purpose": "The same sedan passes the main gate three times after midnight while the drone battery drains abnormally fast. Checks memory across the night (escalating a single after-hours sighting to a repeated-visit alert) and a safety alert that sends the drone home mid-incident.",
+    "scenario_start": "2026-01-04T00:50:00+05:30",
+    "summary": "Across 46 minutes of simulated text patrol, the agent recorded Dark grey sedan, Person in grey hoodie and raised 3 alerts (repeated after hours visits at main gate; low battery; after hours vehicle at main gate).",
+    "coverage": {
+      "indexed_frames": 12,
+      "analyzed_frames": 12,
+      "frames_with_objects": 5,
+      "duration_ms": 2760000,
+      "start": "00:50",
+      "end": "01:36"
+    },
+    "telemetry": {
+      "source": "simulated text",
+      "samples": 12,
+      "battery_start": 100.0,
+      "battery_min": 16.0,
+      "battery_end": 16.0,
+      "altitude_max": 40.0,
+      "route": [
+        "dock",
+        "main gate",
+        "back fence",
+        "main gate",
+        "service road",
+        "main gate",
+        "dock"
+      ]
+    },
+    "rules": [
+      {
+        "type": "possible_loitering",
+        "severity": "high",
+        "condition": "Person observed in one zone for at least 120 s during 22:00-06:00, with no sighting gap above 150 s.",
+        "recommendation": "Review the linked frames, dispatch a guard or issue a two-way audio warning, and keep the drone on station."
+      },
+      {
+        "type": "low_battery",
+        "severity": "high",
+        "condition": "Simulated battery at or below 20%.",
+        "recommendation": "Return the drone to its dock and hand coverage to fixed cameras until it is recharged."
+      },
+      {
+        "type": "restricted_zone_entry",
+        "severity": "high",
+        "condition": "Person or vehicle observed in a restricted zone (warehouse, server room, pool) at any time.",
+        "recommendation": "Treat as a possible intrusion: verify the linked frames, notify on-site security per site policy, and keep the drone tracking the person."
+      },
+      {
+        "type": "after_hours_vehicle",
+        "severity": "medium",
+        "condition": "Vehicle observed during 22:00-06:00; raised once per vehicle.",
+        "recommendation": "Check the vehicle against expected staff or deliveries, capture a plate-readable frame if possible, and watch for repeat passes."
+      },
+      {
+        "type": "repeated_after_hours_visits",
+        "severity": "high",
+        "condition": "Vehicle counted on 3 or more separate visits during 22:00-06:00.",
+        "recommendation": "Possible reconnaissance: escalate to security, review every linked sighting, and increase patrol frequency at this entrance."
+      }
+    ],
+    "entity_total": 2,
+    "entities": [
+      {
+        "entity_id": 1,
+        "label": "Dark grey sedan",
+        "object_type": "car",
+        "observations": 5,
+        "visits": 3,
+        "first_seen_ms": 300000,
+        "last_seen_ms": 2580000,
+        "first_seen": "00:55",
+        "last_seen": "01:33",
+        "zones": [
+          "main gate"
+        ],
+        "activities": [
+          "slowing",
+          "driving away",
+          "entering"
+        ]
+      },
+      {
+        "entity_id": 2,
+        "label": "Person in grey hoodie",
+        "object_type": "person",
+        "observations": 1,
+        "visits": 1,
+        "first_seen_ms": 2580000,
+        "last_seen_ms": 2580000,
+        "first_seen": "01:33",
+        "last_seen": "01:33",
+        "zones": [
+          "main gate"
+        ],
+        "activities": []
+      }
+    ],
+    "zones": [
+      {
+        "zone": "main gate",
+        "observations": 6,
+        "entities": 2,
+        "alerts": 2
+      }
+    ],
+    "events_by_type": {
+      "first_sighting": 2,
+      "activity": 1,
+      "zone_entry": 2
+    },
+    "logs": [
+      {
+        "event_type": "first_sighting",
+        "message": "Dark grey sedan spotted slowing at main gate, 00:55.",
+        "zone": "main gate",
+        "entity_id": 1,
+        "frame_number": 3,
+        "timestamp_ms": 300000,
+        "time": "00:55"
+      },
+      {
+        "event_type": "activity",
+        "message": "Dark grey sedan driving away at main gate, 00:56.",
+        "zone": "main gate",
+        "entity_id": 1,
+        "frame_number": 4,
+        "timestamp_ms": 360000,
+        "time": "00:56"
+      },
+      {
+        "event_type": "zone_entry",
+        "message": "Dark grey sedan entered main gate again (visit 2), 01:12.",
+        "zone": "main gate",
+        "entity_id": 1,
+        "frame_number": 7,
+        "timestamp_ms": 1320000,
+        "time": "01:12"
+      },
+      {
+        "event_type": "zone_entry",
+        "message": "Dark grey sedan entered main gate again (visit 3), 01:31.",
+        "zone": "main gate",
+        "entity_id": 1,
+        "frame_number": 10,
+        "timestamp_ms": 2460000,
+        "time": "01:31"
+      },
+      {
+        "event_type": "first_sighting",
+        "message": "Person in grey hoodie spotted at main gate, 01:33.",
+        "zone": "main gate",
+        "entity_id": 2,
+        "frame_number": 11,
+        "timestamp_ms": 2580000,
+        "time": "01:33"
+      }
+    ],
+    "log_total": 5,
+    "alerts": [
+      {
+        "type": "after_hours_vehicle",
+        "severity": "medium",
+        "zone": "main gate",
+        "entity_id": 1,
+        "message": "Dark grey sedan at main gate during restricted hours, 00:55.",
+        "frame_number": 3,
+        "timestamp_ms": 300000,
+        "time": "00:55",
+        "battery_percent": 92.0,
+        "recommendation": "Check the vehicle against expected staff or deliveries, capture a plate-readable frame if possible, and watch for repeat passes.",
+        "evidence": [
+          {
+            "frame_number": 3,
+            "timestamp_ms": 300000,
+            "time": "00:55"
+          }
+        ]
+      },
+      {
+        "type": "repeated_after_hours_visits",
+        "severity": "high",
+        "zone": "main gate",
+        "entity_id": 1,
+        "message": "Dark grey sedan returned 3 times during restricted hours (latest at main gate, 01:31); matched by description, not verified identity.",
+        "frame_number": 10,
+        "timestamp_ms": 2460000,
+        "time": "01:31",
+        "battery_percent": 24.0,
+        "recommendation": "Possible reconnaissance: escalate to security, review every linked sighting, and increase patrol frequency at this entrance.",
+        "evidence": [
+          {
+            "frame_number": 3,
+            "timestamp_ms": 300000,
+            "time": "00:55"
+          },
+          {
+            "frame_number": 4,
+            "timestamp_ms": 360000,
+            "time": "00:56"
+          },
+          {
+            "frame_number": 7,
+            "timestamp_ms": 1320000,
+            "time": "01:12"
+          },
+          {
+            "frame_number": 10,
+            "timestamp_ms": 2460000,
+            "time": "01:31"
+          }
+        ]
+      },
+      {
+        "type": "low_battery",
+        "severity": "high",
+        "zone": null,
+        "entity_id": null,
+        "message": "Simulated battery low (19%) at main gate, 01:33.",
+        "frame_number": 11,
+        "timestamp_ms": 2580000,
+        "time": "01:33",
+        "battery_percent": 19.0,
+        "recommendation": "Return the drone to its dock and hand coverage to fixed cameras until it is recharged.",
+        "evidence": [
+          {
+            "frame_number": 11,
+            "timestamp_ms": 2580000,
+            "time": "01:33"
+          }
+        ]
+      }
+    ],
+    "alerts_by_severity": {
+      "medium": 1,
+      "high": 2
+    },
+    "validation": {
+      "checks": [
+        {
+          "type": "after_hours_vehicle",
+          "zone": "main gate",
+          "met": true
+        },
+        {
+          "type": "repeated_after_hours_visits",
+          "zone": "main gate",
+          "met": true
+        },
+        {
+          "type": "low_battery",
+          "zone": null,
+          "met": true
+        }
+      ],
+      "unexpected": [],
+      "passed": true
+    },
+    "limitations": [
+      "Frames and telemetry are simulated text, not camera or flight-controller data.",
+      "Object labels and activities are parsed from description wording; repeat visits match identical wording, not visual re-identification.",
+      "Frames are minutes apart, so dwell and absence are inferred only where the drone actually observed the zone."
+    ]
+  }
+}
