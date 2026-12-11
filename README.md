@@ -4,7 +4,7 @@ An offline AI analyst for drone security footage. It turns recorded drone video,
 
 The dashboard replays precomputed analyses; it is not a live drone feed. Battery, altitude and scenario clocks are simulated unless stated otherwise.
 
-**More detail:** [backend/README.md](backend/README.md) · [frontend/README.md](frontend/README.md) · [scopes_readme.md](scopes_readme.md) (work plan and full experiment log)
+**More detail:** [Project report (PDF)](docs/Drone_Security_Analyst_Report.pdf) · [backend/README.md](backend/README.md) · [frontend/README.md](frontend/README.md) · [scopes_readme.md](scopes_readme.md) (work plan and full experiment log)
 
 ## Problem statement
 
